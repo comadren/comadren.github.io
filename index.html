@@ -18,8 +18,8 @@
     --red: #111111;
     --blue: #111111;
     --yellow: #eeeeee;
-    --pane: #eef3f8;
-    --focus: #0b4f9c;
+    --pane: #eeeeee;
+    --focus: #111111;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -31,8 +31,8 @@
       --red: #111111;
       --blue: #111111;
       --yellow: #eeeeee;
-      --pane: #1d2733;
-      --focus: #f2c200;
+      --pane: #333333;
+      --focus: #ffffff;
     }
   }
 
@@ -129,6 +129,19 @@
     text-decoration: none;
   }
   nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+
+  /* accessibility toolbar */
+  .a11y-bar { border-bottom: 1px solid var(--soft-line); }
+  .a11y-inner { display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; padding-block:14px; }
+  .a11y-group { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .a11y-label { font-weight:800; margin-right:2px; }
+  .a11y-btn { font:inherit; font-size:1rem; font-weight:700; min-height:48px; padding:8px 18px; background:var(--bg); color:var(--ink); border:2px solid var(--line); border-radius:999px; cursor:pointer; }
+  .a11y-btn:hover { text-decoration:underline; text-underline-offset:.18em; }
+  .a11y-btn:focus-visible { outline:4px solid var(--focus); outline-offset:3px; }
+  .a11y-btn[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .a11y-btn:disabled { opacity:.55; cursor:not-allowed; text-decoration:none; }
+  .brand img { background:#ffffff; }
 
   /* ---------- hero ---------- */
   .hero {
@@ -313,14 +326,14 @@
   }
 
   @media print {
-    nav, .skip-link { display: none; }
+    nav, .skip-link, .a11y-bar { display: none; }
     body { font-size: 12pt; }
     section, .hero, .closing { padding-block: 24pt; }
   }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">本文へ移動</a>
+<a class="skip-link" href="#main" data-hiragana="ほんぶんへ いどう" data-easy="ほんぶんへ いく">本文へ移動</a>
 
 <header>
   <div class="wrap header-inner">
@@ -329,22 +342,37 @@
     </a>
     <nav aria-label="ページ内メニュー">
       <ul>
-        <li><a href="#activities">活動</a></li>
-        <li><a href="#values">大切にしていること</a></li>
+        <li><a href="#activities" data-hiragana="かつどう" data-easy="やっていること">活動</a></li>
+        <li><a href="#values" data-hiragana="たいせつに していること" data-easy="たいせつに していること">大切にしていること</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
+<div class="a11y-bar">
+  <div class="wrap a11y-inner">
+    <div class="a11y-group" role="group" aria-label="ひょうじの きりかえ">
+      <span class="a11y-label" id="a11y-view-label">表示</span>
+      <button type="button" class="a11y-btn" data-view="normal" aria-pressed="true">通常</button>
+      <button type="button" class="a11y-btn" data-view="hiragana" aria-pressed="false">ひらがな</button>
+      <button type="button" class="a11y-btn" data-view="easy" aria-pressed="false">やさしいにほんご</button>
+    </div>
+    <div class="a11y-group" role="group" aria-label="おんせい よみあげ">
+      <span class="a11y-label">音声</span>
+      <button type="button" class="a11y-btn" id="read-btn" aria-pressed="false">読み上げる</button>
+    </div>
+  </div>
+</div>
+
 <main id="main">
   <div class="wrap hero" id="top">
     <div>
-      <p class="hero-name"><span class="en">CO-MAD</span> / 小窓連</p>
-      <h1>小さな窓から、<br>世界を見直す</h1>
+      <p class="hero-name" data-hiragana="CO-MAD / こまどれん" data-easy="CO-MAD / こまどれん"><span class="en">CO-MAD</span> / 小窓連</p>
+      <h1 data-hiragana="ちいさな まどから、<br>せかいを みなおす" data-easy="ちいさな まどから、<br>せかいを みなおそう">小さな窓から、<br>世界を見直す</h1>
       <p class="hero-en" lang="en">Collective of Mutual Art &amp; Dissent</p>
-      <p class="hero-lead">
-        文化とスポーツ、労働、福祉、テクノロジーを横断しながら、
-        誰もが参加できる居場所と、声を上げるためのつながりをつくります。
+      <p class="hero-lead" data-hiragana="ぶんか、すぽーつ、しごと、ふくし。ちいさく、つづけています。" data-easy="ぶんか、すぽーつ、しごと、ふくし。ちいさく、つづけています。">
+        文化、スポーツ、仕事、福祉。
+        小さく、続けています。
       </p>
     </div>
     <svg class="window-art" viewBox="0 0 400 400" role="img" aria-label="小さな窓のイラスト">
@@ -364,45 +392,44 @@
         <h2 id="activities-title">活動</h2>
         <span class="en" lang="en">ACTIVITIES</span>
       </div>
-      <p class="section-lead">
-        小窓連の活動は、楽しむこと、支え合うこと、声を上げることを切り離しません。
-        日常の困りごとから社会の仕組みまで、一つの窓から眺め直します。
+      <p class="section-lead" data-hiragana="やっていることです。" data-easy="やっていることです。">
+        やっていることです。
       </p>
 
       <ol class="activities">
         <li>
           <span class="num" aria-hidden="true">01</span>
           <div>
-            <h3>文化・スポーツ</h3>
-            <p>映画、音楽、文学、スポーツなどを、みんなで楽しむ場をつくります。楽しむことは、生きる力そのものです。誰もが参加しやすい形を考えながら取り組みます。</p>
+            <h3 data-hiragana="ぶんか・すぽーつ" data-easy="ぶんかと すぽーつ">文化・スポーツ</h3>
+            <p data-hiragana="えいが、おんがく、ほん、すぽーつを たのしみます。" data-easy="えいが、おんがく、ほん、すぽーつを たのしみます。">映画、音楽、本、スポーツを楽しみます。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">02</span>
           <div>
-            <h3>労働組合との連携</h3>
-            <p>働く場での困りごとや権利の問題について、労働組合と連携します。一人で抱え込まず、仲間と一緒に声を上げられるつながりを広げます。</p>
+            <h3 data-hiragana="ろうどうくみあいとの れんけい" data-easy="ろうどうくみあいと いっしょに">労働組合との連携</h3>
+            <p data-hiragana="しごとで こまった とき、くみあいと つながります。" data-easy="しごとで こまった とき、くみあいと つながります。">仕事で困ったとき、組合とつながります。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">03</span>
           <div>
-            <h3>居場所・イベント</h3>
-            <p>安心して過ごせる居場所づくりと、交流や学びのイベントを行います。来る理由は一つでなくて構いません。まずは、そこにいられることから始めます。</p>
+            <h3 data-hiragana="いばしょ・いべんと" data-easy="いばしょと いべんと">居場所・イベント</h3>
+            <p data-hiragana="いられる ばしょと、いべんと。" data-easy="いられる ばしょと、いべんと。">いられる場所と、イベント。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">04</span>
           <div>
-            <h3>相談・同行支援</h3>
-            <p>生活や仕事、福祉サービスのことで困ったとき、一緒に状況を整理します。必要な場面では、相談先や手続きへの同行も支援します。</p>
+            <h3 data-hiragana="そうだん・どうこうしえん" data-easy="そうだんと いっしょに いく てつだい">相談・同行支援</h3>
+            <p data-hiragana="こまった とき、いっしょに かんがえます。ひつような ときは、いっしょに いきます。" data-easy="こまった とき、いっしょに かんがえます。ひつような ときは、いっしょに いきます。">困ったとき、一緒に考えます。必要なときは、一緒に行きます。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">05</span>
           <div>
-            <h3>就労・福祉・テクノロジー</h3>
-            <p>就労や福祉の制度を、使う人の側から見直します。あわせて、テクノロジーを参加と自立を広げる道具として活用する方法を探ります。</p>
+            <h3 data-hiragana="しゅうろう・ふくし・てくのろじー" data-easy="しごと、ふくし、てくのろじー">就労・福祉・テクノロジー</h3>
+            <p data-hiragana="しくみを、つかう ひとの がわから みます。" data-easy="しくみを、つかう ひとの がわから みます。">仕組みを、使う人の側から見ます。</p>
           </div>
         </li>
       </ol>
@@ -415,28 +442,28 @@
         <h2 id="values-title">大切にしていること</h2>
         <span class="en" lang="en">MUTUAL / ART / DISSENT</span>
       </div>
-      <p class="section-lead">
-        CO-MAD の名前には、三つの言葉が入っています。
+      <p class="section-lead" data-hiragana="なまえに はいっている、みっつの ことば。" data-easy="なまえに はいっている、3つの ことば。">
+        名前に入っている、三つの言葉。
       </p>
 
       <ul class="values">
         <li>
           <span class="chip" aria-hidden="true"></span>
           <p class="word" lang="en">MUTUAL</p>
-          <h3>互いに支え合う</h3>
-          <p>支える側と支えられる側を、固定しません。誰もが、誰かの力になれる関係を目指します。</p>
+          <h3 data-hiragana="たがいに ささえあう" data-easy="たすけあう">互いに支え合う</h3>
+          <p data-hiragana="ささえる がわと、ささえられる がわを きめません。" data-easy="たすける ひとと、たすけられる ひとを きめません。">支える側と、支えられる側を決めません。</p>
         </li>
         <li>
           <span class="chip" aria-hidden="true"></span>
           <p class="word" lang="en">ART</p>
-          <h3>表現する</h3>
-          <p>言葉、音、映像、身体。表現することは、自分の見えている世界を、ほかの誰かと分け合うことです。</p>
+          <h3 data-hiragana="ひょうげんする" data-easy="ひょうげんする">表現する</h3>
+          <p data-hiragana="ことば、おと、えいぞう、からだ。" data-easy="ことば、おと、えいぞう、からだ。">言葉、音、映像、身体。</p>
         </li>
         <li>
           <span class="chip" aria-hidden="true"></span>
           <p class="word" lang="en">DISSENT</p>
-          <h3>声を上げる</h3>
-          <p>おかしいと感じたことに、黙りません。理由を言葉にし、社会を変えるための働きかけにつなげます。</p>
+          <h3 data-hiragana="こえを あげる" data-easy="こえを あげる">声を上げる</h3>
+          <p data-hiragana="おかしいと おもったら、ことばに します。" data-easy="おかしいと おもったら、ことばに します。">おかしいと思ったら、言葉にします。</p>
         </li>
       </ul>
     </div>
@@ -444,9 +471,8 @@
 
   <div class="closing">
     <div class="wrap">
-      <p>
-        小さな窓から見える景色は、一人ひとり違います。<br>
-        その違いを持ち寄ることで、<span class="accent">世界は少しずつ見直されていきます。</span>
+      <p data-hiragana="みえる けしきは、ひとりひとり ちがいます。" data-easy="みえる けしきは、ひとりひとり ちがいます。">
+        見える景色は、一人ひとり違います。
       </p>
     </div>
   </div>
@@ -454,9 +480,62 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <p>© 2026 CO-MAD / 小窓連</p>
+    <p data-hiragana="© 2026 CO-MAD / こまどれん" data-easy="© 2026 CO-MAD / こまどれん">© 2026 CO-MAD / 小窓連</p>
     <p class="en" lang="en">Collective of Mutual Art &amp; Dissent</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-hiragana]'));
+  items.forEach(function (el) { el.dataset.normal = el.innerHTML; });
+  var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  function setView(view) {
+    items.forEach(function (el) {
+      if (view === 'hiragana') el.innerHTML = el.dataset.hiragana;
+      else if (view === 'easy') el.innerHTML = el.dataset.easy;
+      else el.innerHTML = el.dataset.normal;
+    });
+    viewBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
+    });
+    document.documentElement.lang = 'ja';
+  }
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.dataset.view); });
+  });
+
+  var readBtn = document.getElementById('read-btn');
+  var speaking = false;
+  function resetBtn() {
+    speaking = false;
+    readBtn.textContent = '読み上げる';
+    readBtn.setAttribute('aria-pressed', 'false');
+  }
+  if (!('speechSynthesis' in window)) {
+    readBtn.disabled = true;
+    readBtn.textContent = '読み上げは使えません';
+    return;
+  }
+  readBtn.addEventListener('click', function () {
+    if (speaking) { window.speechSynthesis.cancel(); resetBtn(); return; }
+    var main = document.getElementById('main');
+    var text = main.innerText.replace(/\s+/g, ' ').trim();
+    var parts = text.match(/[^。！？]+[。！？]?/g) || [text];
+    window.speechSynthesis.cancel();
+    speaking = true;
+    readBtn.textContent = '止める';
+    readBtn.setAttribute('aria-pressed', 'true');
+    parts.forEach(function (part, i) {
+      var u = new SpeechSynthesisUtterance(part.trim());
+      u.lang = 'ja-JP';
+      u.rate = 0.95;
+      if (i === parts.length - 1) { u.onend = resetBtn; u.onerror = resetBtn; }
+      window.speechSynthesis.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { window.speechSynthesis.cancel(); });
+})();
+</script>
 </body>
 </html>
