@@ -108,17 +108,13 @@
     letter-spacing: 0.04em;
     min-height: 48px;
   }
-  .brand-mark {
+  .brand-box {
     flex: none;
-    width: 34px;
-    height: 34px;
-    border: 4px solid var(--line);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    border: 2px solid #111111;
   }
-  .brand-mark span:nth-child(1) { background: var(--red); }
-  .brand-mark span:nth-child(4) { background: var(--blue); }
   nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -149,7 +145,6 @@
   .a11y-btn:focus-visible { outline:4px solid var(--focus); outline-offset:3px; }
   .a11y-btn[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
   .a11y-btn:disabled { opacity:.55; cursor:not-allowed; text-decoration:none; }
-  .brand img { background:#ffffff; }
 
   /* ---------- hero ---------- */
   .hero {
@@ -346,7 +341,8 @@
 <header>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="CO-MAD / 小窓連 トップへ">
-      <img src="logo.png" alt="CO-MAD 小窓連" style="height:48px;width:auto;display:block">
+      <span class="brand-box" aria-hidden="true"></span>
+      <span data-hiragana="CO-MAD / こまどれん" data-easy="CO-MAD / こまどれん">CO-MAD / 小窓連</span>
     </a>
     <nav aria-label="ページ内メニュー">
       <ul>
