@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="CO-MAD / 小窓連（Collective of Mutual Art &amp; Dissent）。小さな窓から、世界を見直す。文化・スポーツ、労働組合との連携、居場所・イベント、相談・同行支援、就労・福祉・テクノロジー。">
+<link rel="icon" href="data:,">
+<title>CO-MAD / 小窓連</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #2f2f2f;
+    --line: #111111;
+    --soft-line: #c9c9c9;
+    --red: #b91c1c;
+    --blue: #0b4f9c;
+    --yellow: #f2c200;
+    --pane: #eef3f8;
+    --focus: #0b4f9c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111111;
+      --ink: #ffffff;
+      --muted: #ededed;
+      --line: #ffffff;
+      --soft-line: #5a5a5a;
+      --red: #ff8a7a;
+      --blue: #8fc2ff;
+      --yellow: #f2c200;
+      --pane: #1d2733;
+      --focus: #f2c200;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", "Meiryo", sans-serif;
+    font-size: 20px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    -webkit-text-size-adjust: 100%;
+  }
+  ::selection { background: var(--yellow); color: #111111; }
+
+  a { color: var(--blue); text-underline-offset: 0.18em; }
+  a:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 10;
+    padding: 12px 20px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .skip-link:focus { top: 16px; color: var(--bg); }
+
+  .wrap {
+    width: min(1120px, 100% - 40px);
+    margin-inline: auto;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    border-bottom: 3px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    min-height: 48px;
+  }
+  .brand-mark {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 4px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .brand-mark span:nth-child(1) { background: var(--red); }
+  .brand-mark span:nth-child(4) { background: var(--blue); }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 6px 14px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+    align-items: center;
+    gap: 48px;
+    padding-block: clamp(56px, 9vw, 104px);
+  }
+  .hero-name {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+  .hero-name .en { color: var(--red); }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7.5vw, 4.6rem);
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  .hero-en {
+    margin: 26px 0 0;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .hero-lead {
+    margin: 18px 0 0;
+    max-width: 34em;
+    color: var(--muted);
+  }
+  .window-art { width: 100%; height: auto; display: block; }
+  .window-frame { fill: none; stroke: var(--line); stroke-width: 10; }
+  .window-bar { stroke: var(--line); stroke-width: 7; }
+  .pane-soft { fill: var(--pane); }
+  .pane-red { fill: var(--red); }
+  .pane-blue { fill: var(--blue); }
+  .pane-yellow { fill: var(--yellow); }
+
+  /* ---------- sections ---------- */
+  section { padding-block: clamp(48px, 8vw, 88px); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    line-height: 1.4;
+    font-weight: 800;
+  }
+  .section-head .en {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--red);
+  }
+  .section-lead {
+    margin: 0 0 40px;
+    max-width: 38em;
+    color: var(--muted);
+  }
+
+  /* activities: numbered rows */
+  .activities {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--line);
+  }
+  .activities li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px 28px;
+    padding-block: 34px;
+    border-bottom: 1px solid var(--soft-line);
+  }
+  .activities .num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--red);
+  }
+  .activities li:nth-child(even) .num { color: var(--blue); }
+  .activities h3 {
+    margin: 0 0 8px;
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    line-height: 1.5;
+    font-weight: 800;
+  }
+  .activities p {
+    margin: 0;
+    max-width: 38em;
+    color: var(--muted);
+  }
+
+  /* values */
+  .values-section { border-top: 3px solid var(--line); }
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .values .chip {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+  }
+  .values li:nth-child(1) .chip { background: var(--red); }
+  .values li:nth-child(2) .chip { background: var(--yellow); }
+  .values li:nth-child(3) .chip { background: var(--blue); }
+  .values .word {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+  .values h3 {
+    margin: 4px 0 10px;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    font-weight: 800;
+  }
+  .values p { margin: 0; color: var(--muted); }
+
+  /* closing */
+  .closing {
+    border-top: 3px solid var(--line);
+    padding-block: clamp(56px, 9vw, 96px);
+  }
+  .closing p {
+    margin: 0;
+    max-width: 30em;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1.8;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .closing .accent { color: var(--red); }
+
+  footer {
+    border-top: 3px solid var(--line);
+    padding-block: 28px 40px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+  }
+  footer p { margin: 0; font-weight: 700; }
+  footer .en { color: var(--muted); font-weight: 400; }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 760px) {
+    body { font-size: 19px; }
+    .wrap { width: calc(100% - 36px); }
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding-block: 48px 56px;
+    }
+    .window-art { max-width: 300px; }
+    .activities li {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 4px 16px;
+      padding-block: 28px;
+    }
+    .activities .num { font-size: 1.35rem; }
+    .values { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    nav a { padding-inline: 10px; }
+  }
+
+  @media print {
+    nav, .skip-link { display: none; }
+    body { font-size: 12pt; }
+    section, .hero, .closing { padding-block: 24pt; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="CO-MAD / 小窓連 トップへ">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>CO-MAD / 小窓連</span>
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#activities">活動</a></li>
+        <li><a href="#values">大切にしていること</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <p class="hero-name"><span class="en">CO-MAD</span> / 小窓連</p>
+      <h1>小さな窓から、<br>世界を見直す</h1>
+      <p class="hero-en" lang="en">Collective of Mutual Art &amp; Dissent</p>
+      <p class="hero-lead">
+        文化とスポーツ、労働、福祉、テクノロジーを横断しながら、
+        誰もが参加できる居場所と、声を上げるためのつながりをつくります。
+      </p>
+    </div>
+    <svg class="window-art" viewBox="0 0 400 400" role="img" aria-label="小さな窓のイラスト">
+      <rect class="pane-soft" x="20" y="20" width="170" height="170"></rect>
+      <rect class="pane-red" x="210" y="20" width="170" height="170"></rect>
+      <rect class="pane-yellow" x="20" y="210" width="170" height="170"></rect>
+      <rect class="pane-blue" x="210" y="210" width="170" height="170"></rect>
+      <rect class="window-frame" x="20" y="20" width="360" height="360"></rect>
+      <line class="window-bar" x1="200" y1="20" x2="200" y2="380"></line>
+      <line class="window-bar" x1="20" y1="200" x2="380" y2="200"></line>
+    </svg>
+  </div>
+
+  <section id="activities" aria-labelledby="activities-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="activities-title">活動</h2>
+        <span class="en" lang="en">ACTIVITIES</span>
+      </div>
+      <p class="section-lead">
+        小窓連の活動は、楽しむこと、支え合うこと、声を上げることを切り離しません。
+        日常の困りごとから社会の仕組みまで、一つの窓から眺め直します。
+      </p>
+
+      <ol class="activities">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>文化・スポーツ</h3>
+            <p>映画、音楽、文学、スポーツなどを、みんなで楽しむ場をつくります。楽しむことは、生きる力そのものです。誰もが参加しやすい形を考えながら取り組みます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>労働組合との連携</h3>
+            <p>働く場での困りごとや権利の問題について、労働組合と連携します。一人で抱え込まず、仲間と一緒に声を上げられるつながりを広げます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>居場所・イベント</h3>
+            <p>安心して過ごせる居場所づくりと、交流や学びのイベントを行います。来る理由は一つでなくて構いません。まずは、そこにいられることから始めます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3>相談・同行支援</h3>
+            <p>生活や仕事、福祉サービスのことで困ったとき、一緒に状況を整理します。必要な場面では、相談先や手続きへの同行も支援します。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">05</span>
+          <div>
+            <h3>就労・福祉・テクノロジー</h3>
+            <p>就労や福祉の制度を、使う人の側から見直します。あわせて、テクノロジーを参加と自立を広げる道具として活用する方法を探ります。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="values-section" id="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="values-title">大切にしていること</h2>
+        <span class="en" lang="en">MUTUAL / ART / DISSENT</span>
+      </div>
+      <p class="section-lead">
+        CO-MAD の名前には、三つの言葉が入っています。
+      </p>
+
+      <ul class="values">
+        <li>
+          <span class="chip" aria-hidden="true"></span>
+          <p class="word" lang="en">MUTUAL</p>
+          <h3>互いに支え合う</h3>
+          <p>支える側と支えられる側を、固定しません。誰もが、誰かの力になれる関係を目指します。</p>
+        </li>
+        <li>
+          <span class="chip" aria-hidden="true"></span>
+          <p class="word" lang="en">ART</p>
+          <h3>表現する</h3>
+          <p>言葉、音、映像、身体。表現することは、自分の見えている世界を、ほかの誰かと分け合うことです。</p>
+        </li>
+        <li>
+          <span class="chip" aria-hidden="true"></span>
+          <p class="word" lang="en">DISSENT</p>
+          <h3>声を上げる</h3>
+          <p>おかしいと感じたことに、黙りません。理由を言葉にし、社会を変えるための働きかけにつなげます。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <p>
+        小さな窓から見える景色は、一人ひとり違います。<br>
+        その違いを持ち寄ることで、<span class="accent">世界は少しずつ見直されていきます。</span>
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 CO-MAD / 小窓連</p>
+    <p class="en" lang="en">Collective of Mutual Art &amp; Dissent</p>
+  </div>
+</footer>
+</body>
+</html>
