@@ -4,36 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="CO-MAD / 小窓連。文化、スポーツ、仕事。集まって、やっています。">
+<script>
+(function () {
+  try {
+    if (window.localStorage.getItem('comadren-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) { /* localStorageが使えない場合は白基調のまま */ }
+})();
+</script>
+<meta name="description" content="CO-MAD / 小窓連。遊ぶ、働く、話す、寄る、作る。集まって、やっています。">
 <link rel="icon" href="favicon.png">
 <title>CO-MAD / 小窓連</title>
 <style>
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --bg: #ffffff;
     --ink: #111111;
-    --muted: #2f2f2f;
+    --muted: #444444;
     --line: #111111;
-    --soft-line: #c9c9c9;
+    --soft-line: #e3e3e3;
     --red: #111111;
     --blue: #111111;
-    --yellow: #eeeeee;
-    --pane: #eeeeee;
+    --yellow: #f4f4f4;
+    --pane: #f4f4f4;
     --focus: #111111;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111111;
-      --ink: #ffffff;
-      --muted: #ededed;
-      --line: #ffffff;
-      --soft-line: #5a5a5a;
-      --red: #111111;
-      --blue: #111111;
-      --yellow: #eeeeee;
-      --pane: #333333;
-      --focus: #ffffff;
-    }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111111;
+    --ink: #ffffff;
+    --muted: #dddddd;
+    --line: #ffffff;
+    --soft-line: #444444;
+    --red: #ffffff;
+    --blue: #ffffff;
+    --yellow: #333333;
+    --pane: #222222;
+    --focus: #ffffff;
   }
 
   * { box-sizing: border-box; }
@@ -52,7 +60,7 @@
     letter-spacing: 0.02em;
     -webkit-text-size-adjust: 100%;
   }
-  ::selection { background: var(--yellow); color: #111111; }
+  ::selection { background: var(--yellow); color: var(--ink); }
 
   a { color: var(--blue); text-underline-offset: 0.18em; }
   a:focus-visible {
@@ -79,7 +87,7 @@
 
   /* ---------- header ---------- */
   header {
-    border-bottom: 3px solid var(--line);
+    border-bottom: 1px solid var(--soft-line);
   }
   .header-inner {
     display: flex;
@@ -136,7 +144,7 @@
   .a11y-inner { display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; padding-block:14px; }
   .a11y-group { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .a11y-label { font-weight:800; margin-right:2px; }
-  .a11y-btn { font:inherit; font-size:1rem; font-weight:700; min-height:48px; padding:8px 18px; background:var(--bg); color:var(--ink); border:2px solid var(--line); border-radius:999px; cursor:pointer; }
+  .a11y-btn { font:inherit; font-size:1rem; font-weight:700; min-height:48px; padding:8px 18px; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:999px; cursor:pointer; }
   .a11y-btn:hover { text-decoration:underline; text-underline-offset:.18em; }
   .a11y-btn:focus-visible { outline:4px solid var(--focus); outline-offset:3px; }
   .a11y-btn[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
@@ -149,7 +157,7 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
     align-items: center;
     gap: 48px;
-    padding-block: clamp(56px, 9vw, 104px);
+    padding-block: clamp(72px, 11vw, 128px);
   }
   .hero-name {
     margin: 0 0 10px;
@@ -186,7 +194,7 @@
   .pane-yellow { fill: var(--yellow); }
 
   /* ---------- sections ---------- */
-  section { padding-block: clamp(48px, 8vw, 88px); }
+  section { padding-block: clamp(64px, 9vw, 104px); }
   .section-head {
     display: flex;
     align-items: baseline;
@@ -216,7 +224,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 3px solid var(--line);
+    border-top: 1px solid var(--soft-line);
   }
   .activities li {
     display: grid;
@@ -245,7 +253,7 @@
   }
 
   /* values */
-  .values-section { border-top: 3px solid var(--line); }
+  .values-section { border-top: 1px solid var(--soft-line); }
   .values {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -279,7 +287,7 @@
 
   /* closing */
   .closing {
-    border-top: 3px solid var(--line);
+    border-top: 1px solid var(--soft-line);
     padding-block: clamp(56px, 9vw, 96px);
   }
   .closing p {
@@ -293,7 +301,7 @@
   .closing .accent { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 
   footer {
-    border-top: 3px solid var(--line);
+    border-top: 1px solid var(--soft-line);
     padding-block: 28px 40px;
   }
   .footer-inner {
@@ -361,6 +369,11 @@
       <span class="a11y-label">音声</span>
       <button type="button" class="a11y-btn" id="read-btn" aria-pressed="false">読み上げる</button>
     </div>
+    <div class="a11y-group" role="group" aria-label="がめんの いろ">
+      <span class="a11y-label">画面</span>
+      <button type="button" class="a11y-btn" data-theme-btn="light" aria-pressed="true">白</button>
+      <button type="button" class="a11y-btn" data-theme-btn="dark" aria-pressed="false">黒</button>
+    </div>
   </div>
 </div>
 
@@ -369,8 +382,8 @@
     <div>
       <h1 data-hiragana="CO-MAD / こまどれん" data-easy="CO-MAD / こまどれん">CO-MAD / 小窓連</h1>
       <p class="hero-en" lang="en">Collective of Mutual Art &amp; Dissent</p>
-      <p class="hero-lead" data-hiragana="ぶんか、すぽーつ、しごと。あつまって、やっています。" data-easy="ぶんか、すぽーつ、しごと。あつまって、やっています。">
-        文化、スポーツ、仕事。
+      <p class="hero-lead" data-hiragana="あそぶ、はたらく、はなす、よる、つくる。あつまって、やっています。" data-easy="あそぶ、はたらく、はなす、よる、つくる。あつまって、やっています。">
+        遊ぶ、働く、話す、寄る、作る。
         集まって、やっています。
       </p>
     </div>
@@ -399,36 +412,50 @@
         <li>
           <span class="num" aria-hidden="true">01</span>
           <div>
-            <h3 data-hiragana="ぶんか・すぽーつ" data-easy="ぶんかと すぽーつ">文化・スポーツ</h3>
+            <h3 data-hiragana="あそぶ" data-easy="あそぶ">遊ぶ</h3>
             <p data-hiragana="えいが、おんがく、ほん、すぽーつを たのしみます。" data-easy="えいが、おんがく、ほん、すぽーつを たのしみます。">映画、音楽、本、スポーツを楽しみます。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">02</span>
           <div>
-            <h3 data-hiragana="ろうどうくみあいとの れんけい" data-easy="ろうどうくみあいと いっしょに">労働組合との連携</h3>
+            <h3 data-hiragana="はたらく" data-easy="はたらく">働く</h3>
             <p data-hiragana="しごとで こまった とき、くみあいと つながります。" data-easy="しごとで こまった とき、くみあいと つながります。">仕事で困ったとき、組合とつながります。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">03</span>
           <div>
-            <h3 data-hiragana="いばしょ・いべんと" data-easy="いばしょと いべんと">居場所・イベント</h3>
-            <p data-hiragana="いられる ばしょと、いべんと。" data-easy="いられる ばしょと、いべんと。">いられる場所と、イベント。</p>
+            <h3 data-hiragana="まなぶ" data-easy="まなぶ">学ぶ</h3>
+            <p data-hiragana="せいどや どうぐを、つかう がわから みます。" data-easy="せいどや どうぐを、つかう がわから みます。">制度や道具を、使う側から見ます。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">04</span>
           <div>
-            <h3 data-hiragana="そうだん・どうこう" data-easy="そうだんと いっしょに いくこと">相談・同行</h3>
+            <h3 data-hiragana="はなす" data-easy="はなす">話す</h3>
             <p data-hiragana="こまった とき、いっしょに かんがえます。ひつような ときは、いっしょに いきます。" data-easy="こまった とき、いっしょに かんがえます。ひつような ときは、いっしょに いきます。">困ったとき、一緒に考えます。必要なときは、一緒に行きます。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">05</span>
           <div>
-            <h3 data-hiragana="しごとと てくのろじー" data-easy="しごとと てくのろじー">仕事とテクノロジー</h3>
-            <p data-hiragana="せいどや どうぐを、つかう がわから みます。" data-easy="せいどや どうぐを、つかう がわから みます。">制度や道具を、使う側から見ます。</p>
+            <h3 data-hiragana="よる" data-easy="よる">寄る</h3>
+            <p data-hiragana="いられる ばしょと、いべんと。ふらっと よれます。" data-easy="いられる ばしょと、いべんと。ふらっと よれます。">いられる場所と、イベント。ふらっと寄れます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">06</span>
+          <div>
+            <h3 data-hiragana="つくる" data-easy="つくる">作る</h3>
+            <p data-hiragana="ことば、おと、えいぞう、からだで つくります。" data-easy="ことば、おと、えいぞう、からだで つくります。">言葉、音、映像、身体で作ります。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">07</span>
+          <div>
+            <h3 data-hiragana="あつまる" data-easy="あつまる">集る</h3>
+            <p data-hiragana="あつまって、やっています。" data-easy="あつまって、やっています。">集まって、やっています。</p>
           </div>
         </li>
       </ol>
@@ -479,6 +506,20 @@
 
 <script>
 (function () {
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-btn]'));
+  function setTheme(theme) {
+    if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    themeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.themeBtn === theme ? 'true' : 'false');
+    });
+    try { window.localStorage.setItem('comadren-theme', theme); } catch (e) { /* 保存できなくても切り替えは有効 */ }
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.dataset.themeBtn); });
+  });
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-hiragana]'));
   items.forEach(function (el) { el.dataset.normal = el.innerHTML; });
   var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
