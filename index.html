@@ -339,8 +339,8 @@
 
 <header>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="CO-MAD / 小窓連 トップへ">
-      <img src="logo.png" alt="CO-MAD 小窓連">
+    <a class="brand" href="#top" aria-label="CO-MAD こまどれん トップへ">
+      <img src="logo.png" alt="CO-MAD こまどれん">
     </a>
     <nav aria-label="ページ内メニュー">
       <ul>
@@ -374,7 +374,7 @@
 <main id="main">
   <div class="wrap hero" id="top">
     <div>
-      <h1 data-hiragana="CO-MAD / こまどれん" data-easy="CO-MAD / こまどれん">CO-MAD / 小窓連</h1>
+      <h1 aria-label="CO-MAD こまどれん" data-hiragana="CO-MAD / こまどれん" data-easy="CO-MAD / こまどれん">CO-MAD / <ruby>小窓連<rt aria-hidden="true" style="display:none">こまどれん</rt></ruby></h1>
       <p class="hero-en" lang="en">Collective of Mutual Art &amp; Dissent</p>
       <p class="hero-lead" data-hiragana="あそぶ、はたらく、きく、たよる、よる。あつまって、やっています。" data-easy="あそぶ、はたらく、きく、たよる、よる。あつまって、やっています。">
         遊ぶ、働く、聞く、頼る、寄る。
@@ -449,13 +449,13 @@
           <span class="num" aria-hidden="true">07</span>
           <div>
             <h3 data-hiragana="つくる" data-easy="つくる">作る</h3>
-            <p data-hiragana="ことば、おと、えいぞう、からだで つくります。" data-easy="ことば、おと、えいぞう、からだで つくります。">言葉、音、映像、身体で作ります。</p>
+            <p aria-label="ことば、おと、えいぞう、からだで つくります。" data-hiragana="ことば、おと、えいぞう、からだで つくります。" data-easy="ことば、おと、えいぞう、からだで つくります。">言葉、音、映像、身体で作ります。</p>
           </div>
         </li>
         <li>
           <span class="num" aria-hidden="true">08</span>
           <div>
-            <h3 data-hiragana="あつまる" data-easy="あつまる">集る</h3>
+            <h3 aria-label="あつまる" data-hiragana="あつまる" data-easy="あつまる">集る</h3>
             <p data-hiragana="あつまって、やっています。" data-easy="あつまって、やっています。">集まって、やっています。</p>
           </div>
         </li>
@@ -469,7 +469,7 @@
         <h2 id="values-title" data-hiragana="なまえのこと" data-easy="なまえのこと">名前のこと</h2>
         <span class="en" lang="en">MUTUAL / ART / DISSENT</span>
       </div>
-      <p class="section-lead" data-hiragana="なまえに はいっている、みっつの ことば。" data-easy="なまえに はいっている、3つの ことば。">
+      <p class="section-lead" aria-label="なまえに はいっている、みっつの ことば。" data-hiragana="なまえに はいっている、みっつの ことば。" data-easy="なまえに はいっている、3つの ことば。">
         名前に入っている、三つの言葉。
       </p>
 
@@ -484,7 +484,7 @@
           <span class="chip" aria-hidden="true"></span>
           <p class="word" lang="en">ART</p>
           <h3 data-hiragana="ひょうげんする" data-easy="ひょうげんする">表現する</h3>
-          <p data-hiragana="ことば、おと、えいぞう、からだ。" data-easy="ことば、おと、えいぞう、からだ。">言葉、音、映像、身体。</p>
+          <p aria-label="ことば、おと、えいぞう、からだ。" data-hiragana="ことば、おと、えいぞう、からだ。" data-easy="ことば、おと、えいぞう、からだ。">言葉、音、映像、身体。</p>
         </li>
         <li>
           <span class="chip" aria-hidden="true"></span>
@@ -500,7 +500,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <p data-hiragana="© 2026 CO-MAD / こまどれん" data-easy="© 2026 CO-MAD / こまどれん">© 2026 CO-MAD / 小窓連</p>
+    <p aria-label="© 2026 CO-MAD こまどれん" data-hiragana="© 2026 CO-MAD / こまどれん" data-easy="© 2026 CO-MAD / こまどれん">© 2026 CO-MAD / 小窓連</p>
     <p class="en" lang="en">Collective of Mutual Art &amp; Dissent</p>
   </div>
 </footer>
@@ -554,7 +554,64 @@
   readBtn.addEventListener('click', function () {
     if (speaking) { window.speechSynthesis.cancel(); resetBtn(); return; }
     var main = document.getElementById('main');
+    // 読み仮名の指定: 漢字の読み間違いが起きそうな語は、すべて読みを固定する。
+    // （例:「集る」は「たかる」ではなく「あつまる」、「身体」は「しんたい」ではなく「からだ」）
+    // 長い語から先に置換すること（「言葉」より前に「言」を置換しない等）。
+    var readings = [
+      ['小窓連', 'こまどれん'],
+      ['Collective of Mutual Art & Dissent', 'これくてぃぶ おぶ みゅーちゅある あーと あんど でぃせんと'],
+      ['ACTIVITIES', 'あくてぃびてぃーず'],
+      ['MUTUAL', 'みゅーちゅある'],
+      ['DISSENT', 'でぃせんと'],
+      ['ART', 'あーと'],
+      ['集まって', 'あつまって'],
+      ['集る', 'あつまる'],
+      ['三つ', 'みっつ'],
+      ['一緒', 'いっしょ'],
+      ['言葉', 'ことば'],
+      ['身体', 'からだ'],
+      ['映像', 'えいぞう'],
+      ['音楽', 'おんがく'],
+      ['映画', 'えいが'],
+      ['楽しみます', 'たのしみます'],
+      ['仕事', 'しごと'],
+      ['困った', 'こまった'],
+      ['組合', 'くみあい'],
+      ['制度', 'せいど'],
+      ['道具', 'どうぐ'],
+      ['使う', 'つかう'],
+      ['考えます', 'かんがえます'],
+      ['話を聞きます', 'はなしをききます'],
+      ['必要な', 'ひつような'],
+      ['行きます', 'いきます'],
+      ['頼って', 'たよって'],
+      ['場所', 'ばしょ'],
+      ['寄れます', 'よれます'],
+      ['作ります', 'つくります'],
+      ['名前', 'なまえ'],
+      ['入って', 'はいって'],
+      ['互いに', 'たがいに'],
+      ['決めません', 'きめません'],
+      ['表現する', 'ひょうげんする'],
+      ['思ったら', 'おもったら'],
+      ['活動', 'かつどう'],
+      ['遊ぶ', 'あそぶ'],
+      ['働く', 'はたらく'],
+      ['学ぶ', 'まなぶ'],
+      ['聞く', 'きく'],
+      ['頼る', 'たよる'],
+      ['寄る', 'よる'],
+      ['作る', 'つくる'],
+      ['言う', 'いう'],
+      ['本', 'ほん'],
+      ['音', 'おと']
+    ];
     var text = main.innerText.replace(/\s+/g, ' ').trim();
+    // 番号（01〜08）は装飾（aria-hidden）なので読み上げない
+    text = text.replace(/\b0[1-8]\b/g, ' ');
+    readings.forEach(function (pair) {
+      text = text.split(pair[0]).join(pair[1]);
+    });
     var parts = text.match(/[^。！？]+[。！？]?/g) || [text];
     window.speechSynthesis.cancel();
     speaking = true;
