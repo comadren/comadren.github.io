@@ -381,7 +381,58 @@ input,select,textarea{background:var(--surface);color:var(--ink)}
 .actor-figure g[stroke]{stroke:var(--sub)}
 .actor-figure marker path{fill:var(--sub)}
 a{text-decoration-thickness:.09em}
+
+/* --- less text: compact index, guides, in-section nav --- */
+body{line-height:1.75}
+.hero{padding:2rem 0 1.4rem}
+h1{font-size:clamp(2.1rem,6vw,3rem)}
+.hero-big a{min-height:56px;padding:.6rem 1.5rem;font-size:1.125rem}
+.door{min-height:88px;padding:.9rem .4rem}
+.door b{font-size:1.5rem}
+section{margin-top:0;border-top:2px solid var(--ink);padding:1.25rem 0 1.1rem;scroll-margin-top:4.5rem}
+h2{border-top:0;padding:0;font-size:clamp(1.4rem,4vw,1.7rem);margin-bottom:.25rem}
+.sec-summary{font-size:1rem;font-weight:400;color:var(--sub);margin:.1rem 0 .7rem}
+details.fold>summary{min-height:52px;padding:.55rem 1.4rem;font-size:1.0625rem;border-width:2px}
+details.fold[open]>summary{margin-bottom:1rem}
+.keyline span{padding:.35rem .8rem}
+.steps3{gap:.7rem;margin:.9rem 0}
+.step3{padding:1rem}
+.step3 b{font-size:1.1875rem}
+.step3 .pict{width:44px;height:44px}
+.phones{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:.7rem}
+.phone{padding:.9rem 1rem}
+.phone a.tel{font-size:1.375rem}
+.ab-visual{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.8rem 0 1rem}
+.ab-visual div{border:2px solid var(--ink);border-radius:8px;padding:.9rem 1rem}
+.ab-visual div:first-child{border-top:6px solid var(--coral)}
+.ab-visual div:last-child{border-top:6px solid var(--turq)}
+.ab-visual b{font-size:1.375rem;display:block}
+.ab-visual span{color:var(--sub);display:block}
+@media(max-width:640px){.ab-visual{grid-template-columns:1fr 1fr}.ab-visual b{font-size:1.125rem}.ab-visual div{padding:.7rem}}
+.subnav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem;padding:.8rem;background:var(--surface2);border-radius:8px}
+.subnav .subnav-lbl{flex-basis:100%;font-weight:700;font-size:.9375rem;color:var(--sub)}
+.subnav button{min-height:44px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer}
+.subnav button:hover{border-color:var(--ink)}
+details.guide{border-top:1px solid var(--line);margin-top:1.4rem}
+details.guide>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;padding:.7rem .2rem;font-weight:700;font-size:1.1875rem}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary::after{content:"＋";color:var(--coral);font-size:1.375rem;flex:none}
+details.guide[open]>summary::after{content:"－"}
+.fraud-grid{grid-template-columns:1fr}
+.fraud-card{padding:1.1rem 1.25rem}
+.fraud-card h3{margin:.3rem 0 .2rem}
+.back-index{display:inline-flex;align-items:center;min-height:48px;margin-top:1.4rem;font-weight:700}
+.card{padding:1.1rem 1.2rem}
+p{margin:.45rem 0}
+@media(max-width:760px){section,.fraud-card{scroll-margin-top:8.5rem}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="就労継続支援A型・B型 リファレンス｜障がい者と労働">
+<meta property="og:description" content="A型、B型事業所についての情報を集めています。制度・賃金・不正処分一覧・相談先。">
+<meta property="og:url" content="https://comadren.github.io/reference/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="就労継続支援A型・B型 リファレンス｜障がい者と労働">
+<meta name="twitter:description" content="A型、B型事業所についての情報を集めています。制度・賃金・不正処分一覧・相談先。">
 </head>
 <body>
 <div class="controls" role="group" aria-label="読みやすさの設定">
@@ -402,29 +453,16 @@ a{text-decoration-thickness:.09em}
   <a class="hb-help" href="#fraud">不正・処分一覧</a>
   <a class="hb-sub" href="#help">相談したいとき</a>
  </div>
- <p class="note">ここにあるのは情報です。相談は受け付けていません。紹介先がどう対応するか、結果がどうなるかまでは責任を持てません。<br>出典を付けます。確かめられていないことは「未確認」です。まちがいに気づいたら、<a href="#feedback">意見・修正</a>へ。<br><a href="https://comadren.github.io/">小窓連のホームページ</a></p>
-<div class="share" aria-label="このページを共有する（ページ上部）">
- <span class="share-lbl">このページを共有</span>
- <a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=%E5%B0%B1%E5%8A%B4%E7%B6%99%E7%B6%9A%E6%94%AF%E6%8F%B4A%E5%9E%8B%E3%83%BBB%E5%9E%8B%20%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9%EF%BD%9C%E9%9A%9C%E3%81%8C%E3%81%84%E8%80%85%E3%81%A8%E5%8A%B4%E5%83%8D&url=https%3A%2F%2Fmuse.ai%2Fs%2Faxing-shi-ye-suo-zhi-du-wen-7ea37d1a-axr6xl74xqxyolm%2FzkhdQKlkJsRExE5KkxWatKQjQKB1xWI6upNuLeAu2N8" target="_blank" rel="noopener noreferrer">Xで共有</a>
- <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmuse.ai%2Fs%2Faxing-shi-ye-suo-zhi-du-wen-7ea37d1a-axr6xl74xqxyolm%2FzkhdQKlkJsRExE5KkxWatKQjQKB1xWI6upNuLeAu2N8" target="_blank" rel="noopener noreferrer">Facebookで共有</a>
- <a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmuse.ai%2Fs%2Faxing-shi-ye-suo-zhi-du-wen-7ea37d1a-axr6xl74xqxyolm%2FzkhdQKlkJsRExE5KkxWatKQjQKB1xWI6upNuLeAu2N8" target="_blank" rel="noopener noreferrer">LINEで共有</a>
- <button type="button" class="share-btn share-copy" data-copy-url="https://muse.ai/s/axing-shi-ye-suo-zhi-du-wen-7ea37d1a-axr6xl74xqxyolm/zkhdQKlkJsRExE5KkxWatKQjQKB1xWI6upNuLeAu2N8">リンクをコピー</button>
- <span class="share-status" aria-live="polite"></span>
-</div>
+ <p class="note">情報の紹介です。相談は受け付けていません。出典付き、未確認は「未確認」と書きます。まちがいは<a href="#feedback">意見・修正</a>へ。／<a href="https://comadren.github.io/">小窓連</a></p>
 </header>
 
-<nav aria-label="カテゴリ">
+<nav aria-label="カテゴリ" id="index">
  <p class="cat-head">カテゴリ</p>
  <div class="doors">
-  <a class="door" href="#what"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--blue);fill:currentColor;stroke:currentColor"><path d="M14 10h36v44H14z" fill="none" stroke-width="5"/><path d="M14 10c6 5 12 5 18 0v44c-6-5-12-5-18 0" fill="none" stroke-width="5"/></svg><b>学ぶ</b><span>A型って？　B型って？　雇用契約あり／なし</span></a>
-  <a class="door" href="#help"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--teal);fill:currentColor;stroke:currentColor"><path d="M10 12h44v30H30L16 54V42h-6z" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="22" cy="27" r="3.5"/><circle cx="32" cy="27" r="3.5"/><circle cx="42" cy="27" r="3.5"/></svg><b>相談したいとき</b><span>記録の残し方と、相談先の情報</span></a>
-  <a class="door door-help" href="#fraud"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:#fff;fill:currentColor;stroke:currentColor"><path d="M32 8 58 54H6z" fill="none" stroke-width="5" stroke-linejoin="round"/><path d="M32 26v14" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="47" r="3.5"/></svg><b>不正・処分一覧</b><span>処分を受けた事業所の記録</span></a>
-  <a class="door" href="#db"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--purple);fill:currentColor;stroke:currentColor"><circle cx="27" cy="27" r="16" fill="none" stroke-width="6"/><path d="M39 39 54 54" stroke-width="7" stroke-linecap="round"/></svg><b>探す</b><span>資料　言葉・タグで探す</span></a>
- </div>
- <div class="toc-small">
-  <a href="#fraud">不正・処分一覧</a><a href="#numbers">数字で見る</a><a href="#timeline">年表</a>
-  <a href="#laws">法律</a><a href="#union">労働組合</a><a href="#btype">B型の資料</a>
-  <a href="#books">本</a><a href="#who-di">WHO脱施設化ガイド</a><a href="#feedback">意見・修正</a>
+  <a class="door" href="#what"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--blue);fill:currentColor;stroke:currentColor"><path d="M14 10h36v44H14z" fill="none" stroke-width="5"/><path d="M14 10c6 5 12 5 18 0v44c-6-5-12-5-18 0" fill="none" stroke-width="5"/></svg><b>学ぶ</b><span>雇用契約あり／なし</span></a>
+  <a class="door" href="#help"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--teal);fill:currentColor;stroke:currentColor"><path d="M10 12h44v30H30L16 54V42h-6z" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="22" cy="27" r="3.5"/><circle cx="32" cy="27" r="3.5"/><circle cx="42" cy="27" r="3.5"/></svg><b>相談したいとき</b><span>記録と相談先</span></a>
+  <a class="door door-help" href="#fraud"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:#fff;fill:currentColor;stroke:currentColor"><path d="M32 8 58 54H6z" fill="none" stroke-width="5" stroke-linejoin="round"/><path d="M32 26v14" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="47" r="3.5"/></svg><b>不正・処分一覧</b><span>処分の記録・名前で探す</span></a>
+  <a class="door" href="#db"><svg class="pict" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--purple);fill:currentColor;stroke:currentColor"><circle cx="27" cy="27" r="16" fill="none" stroke-width="6"/><path d="M39 39 54 54" stroke-width="7" stroke-linecap="round"/></svg><b>探す</b><span>言葉・タグで探す</span></a>
  </div>
 </nav>
 
@@ -433,6 +471,12 @@ a{text-decoration-thickness:.09em}
 <section id="what" aria-labelledby="what-h">
  <h2 id="what-h">1. A型って？　B型って？</h2>
  <p class="sec-summary" data-easy="A型は雇用契約があります。お金は賃金です。B型は雇用契約がありません。お金は工賃（こうちん）です。">A型には雇用契約があります。もらうお金は賃金。B型にはありません。もらうお金は工賃です。</p>
+
+ <div class="ab-visual" role="img" aria-label="A型は雇用契約があり賃金、B型は雇用契約がなく工賃。どちらも市区町村から事業所へ給付費が支払われます">
+  <div><b>A型　雇用契約あり</b><span>あなたは労働者／お金は賃金</span></div>
+  <div id="what-b"><b>B型　雇用契約なし</b><span>あなたは利用者／お金は工賃</span></div>
+ </div>
+ <details class="fold"><summary>A型とB型のちがいを見る</summary>
  <div class="compare">
   <article class="card" style="border-top-color:var(--blue)"><span class="chip c-blue">A型って？</span>
    <h3>雇用契約あり</h3><ul>
@@ -445,26 +489,7 @@ a{text-decoration-thickness:.09em}
    <li>労働関係法令は原則適用されない</li><li>もらうお金は「工賃」</li>
    <li>体調に合わせて通える</li><li>労働者かどうか、議論が続いている</li></ul></article>
  </div>
-
- <h3>A型って？</h3>
- <div class="diagram" role="img" aria-label="図：あなたとA型事業所は雇用契約で結ばれ、市区町村から事業所へ給付費が支払われる">
-  <div class="box">あなた<small>利用者であり労働者</small></div>
-  <div class="arrow">⇄<small>雇用契約<br>賃金・労働法</small></div>
-  <div class="box">A型事業所<small>仕事＋福祉的支援</small></div>
-  <div class="arrow">←<small>給付費<br>（自立支援給付）</small></div>
-  <div class="box">市区町村<small>指定・指導監督</small></div>
- </div>
-
- <h3 id="what-b">B型って？</h3>
- <div class="diagram" role="img" aria-label="図：あなたとB型事業所の間に雇用契約はなく、工賃が支払われる。市区町村から事業所へ給付費が支払われる">
-  <div class="box">あなた<small>利用者（労働者ではない）</small></div>
-  <div class="arrow">⇄<small>雇用契約なし<br>工賃・労働法は原則適用なし</small></div>
-  <div class="box">B型事業所<small>仕事＋福祉的支援</small></div>
-  <div class="arrow">←<small>給付費<br>（自立支援給付）</small></div>
-  <div class="box">市区町村<small>指定・指導監督</small></div>
- </div>
-
- <details class="fold"><summary>くわしく見る</summary>
+ <p>A型は一般就労へ移る支援もあり、解雇は労働法の問題です。B型は体調に合わせて通えます。労働者かどうか、議論が続いています。どちらも、市区町村から事業所へ給付費（自立支援給付）が支払われ、市区町村が指定・指導監督します。</p>
  <h3>A型のお金の流れ</h3>
  <div class="money">
   <div class="flow c-green"><b class="big">仕事の売上 → あなたの賃金</b>
@@ -515,7 +540,7 @@ a{text-decoration-thickness:.09em}
 <section id="numbers" aria-labelledby="numbers-h">
  <h2 id="numbers-h">2. 数字で見るA型</h2>
  <div class="keyline"><span>A型事業所 4,472</span><span>平均賃金 91,451円／月</span><span>B型の平均工賃 24,141円／月</span><span>A型の解雇 7,292人（令和6年度）</span></div>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>数字の内訳と出典を見る</summary>
  <div class="grid">
   <article class="card"><p class="num" style="color:var(--blue)">4,472</p><h3>A型事業所の数</h3>
    <p>利用者は87,262人（2024年7月実績）。</p><p class="src">出典：厚労省 社会保障審議会障害者部会第143回 資料3（2024年11月14日）</p></article>
@@ -566,7 +591,7 @@ a{text-decoration-thickness:.09em}
  </div>
  </details>
  <h3 id="phones">相談したいときの電話番号</h3>
- <p class="note">情報の紹介です。相談は受け付けていません。紹介先の対応や結果に責任は持てません。使うかどうかは、自分で決めてください。</p>
+ <p class="note">情報の紹介です。使うかどうかは、自分で決めてください。</p>
  <div class="phones">
   <div class="phone"><span class="who">法テラス（法律の相談先を案内）</span><a class="tel" href="tel:0570078374">0570-078374</a><p>お金に余裕がない人は、無料の法律相談も使えます。</p></div>
   <div class="phone"><span class="who">労働条件相談ほっとライン</span><a class="tel" href="tel:0120811610">0120-811-610</a><p>解雇・お給料・労働時間の相談。夜と土日も。</p></div>
@@ -574,7 +599,7 @@ a{text-decoration-thickness:.09em}
   <div class="phone"><span class="who">つなぐ窓口（内閣府）</span><a class="tel" href="tel:0120262701">0120-262-701</a><p>どこに相談すればいいか分からないとき。10時〜17時。</p></div>
  </div>
  <p><a href="#soudan">相談先の一覧（情報の紹介） ↓</a></p>
- <details class="fold" id="help-detail"><summary>くわしく見る</summary>
+ <details class="fold" id="help-detail"><summary>相談先の一覧を見る</summary>
  <ul class="checklist">
   <li><strong>日付と内容をメモする</strong> ― 誰に・いつ・何を言われたか。給与明細、雇用契約書、シフト表は写真に撮って保管。</li>
   <li><strong>その場で退職届に署名しない</strong> ― 「自己都合退職」にされると、争いにくくなる場合があります。</li>
@@ -861,7 +886,7 @@ a{text-decoration-thickness:.09em}
 <section id="timeline" aria-labelledby="timeline-h">
  <h2 id="timeline-h">4. 年表</h2>
  <p class="sec-summary">制度と運動の歴史です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>年表を見る</summary>
  <p data-easy="色で分けています。青は制度と法律、オレンジは当事者の運動、緑は精神保健と医療、紫は海外と国連、ピンクは労働組合です。ボタンを押すと、その色だけが見えます。">色の意味：<span class="chip c-blue">制度・法令</span> <span class="chip c-orange">当事者運動</span> <span class="chip c-teal">精神保健・医療</span> <span class="chip c-purple">海外・国連</span> <span class="chip c-pink">労働組合</span> <span class="chip c-purple">思想・専門家</span> <span class="chip c-pink">ジャーナリズム</span></p>
  <div class="card" style="margin:1rem 0"><h3>当事者運動の歴史を読む</h3>
  <p data-easy="1970年ごろ、青い芝の会の人たちは、「障害者は殺されてもいいのか」と声を上げました。映画『さようならCP』の上映と話し合いが、全国に運動を広げました。立命館大学の生存学研究所が、その資料を集めて公開しています。">戦後の障害者政策は、職業的更生と収容施設が中心でした。1970年頃、青い芝の会は、障害児殺害事件の減刑嘆願運動を批判し、「あってはならない存在」とされる自分たちの位置から社会を告発しました。マハラバ村（1964〜1969年）、映画『さようならCP』（原一男監督、1972年）の上映と討論、1973年の全国代表者大会を経て、運動は全国に広がりました。家族や施設を出て暮らす自立生活の動きも、ここから出てきます。立岩真也は、自立生活運動が米国から来たという理解は事実に反すると指摘しています。機関紙・ビラ・証言などの一次資料は、立命館大学生存学研究所の生存学アーカイヴィング（arsvi.com）にあります。全国「精神病」者集団（1974年）など、精神障害者の運動の資料も含まれます。</p>
@@ -885,7 +910,7 @@ a{text-decoration-thickness:.09em}
 <section id="actors" aria-labelledby="actors-h">
  <h2 id="actors-h">5. かかわりの地図</h2>
  <p class="sec-summary">役所・団体・組合の関係図です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>関係図と説明を見る</summary>
  <p class="lead" data-easy="A型の制度は、いろいろな人や団体の関係で動いています。役所、国会議員、事業者の団体、障がい者の団体、労働組合、研究者、新聞やテレビなどです。線は、公式に確認できた関係だけを引いています。">A型は、役所・国会・事業者団体・障害者団体・労働組合・研究者・メディア・国連とILO・自治体・事業所・働く人の関係の中で動いています。図の線は、審議会委員、ヒアリング、提言の手交、団体交渉など、公式資料で確かめられた接点だけです。線がないからといって、関係がないわけではありません。非公式な働きかけは確かめられないので、線は引かず「未確認」と書きます。</p>
  <figure class="actor-figure">
   <svg viewBox="0 0 1000 620" role="img" aria-label="かかわりの地図。行政を中心に、政治、障害者団体・当事者運動、事業者団体、労働組合、研究者、メディア、国連・ILO、自治体・事業所・働く人が線で結ばれた図" style="width:100%;height:auto">
@@ -951,7 +976,7 @@ a{text-decoration-thickness:.09em}
 <section id="laws" aria-labelledby="laws-h">
  <h2 id="laws-h">6. 法律と通知</h2>
  <p class="sec-summary">大切な法律と、厚労省のお知らせです。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>法律と通知を見る</summary>
  <p data-easy="大切な法律と、厚生労働省のお知らせ（通知）です。名前を押すと、元の文章が読めます。">条文と、厚労省の公式資料です。</p>
  <div class="grid">
   <article class="card"><span class="chip c-blue">法律</span><h3>障害者総合支援法 第5条</h3><p>就労継続支援の定義です。A型は雇用契約に基づく就労の機会と、一般就労への移行支援。</p><p><a href="https://elaws.jp/view/417AC0000000123">e-Gov法令検索で条文を読む</a></p></article>
@@ -984,7 +1009,7 @@ a{text-decoration-thickness:.09em}
 <section id="mental" aria-labelledby="mental-h">
  <h2 id="mental-h">7. 精神障害と労働</h2>
  <p class="sec-summary">精神障害のある人の労働と、医療の歴史です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>精神障害と労働を見る</summary>
  <p class="lead" data-easy="精神の病気や障がいのある人の働くことは、病院の歴史と深く関係しています。昔は、家に閉じ込められたり、長く入院させられたりしました。今は、地域で暮らしながら働くことが目指されています。">精神障害のある人が働くことは、精神保健福祉法の歴史と切り離せません。隔離収容から、退院・社会復帰、地域生活支援へ変わってきました。</p>
  <div class="steps" aria-label="精神保健福祉法の変遷">
   <div class="step"><h3>1900年 監護法</h3><p>私宅監置が広く行われた時代。治安的要素が強かった。</p></div>
@@ -1012,7 +1037,7 @@ a{text-decoration-thickness:.09em}
 <section id="union" aria-labelledby="union-h">
  <h2 id="union-h">8. 労働組合</h2>
  <p class="sec-summary">一人でも入れる組合と、団体交渉です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>労働組合を見る</summary>
  <p class="lead" data-easy="労働組合は、働く人が集まって、会社と話し合うための組織です。職場に組合がなくても、地域のユニオンに一人で入ることができます。組合に入ったことを理由に、会社があなたを不利に扱うことは、法律で禁止されています。">A型利用者は雇用契約を結ぶ労働者です。職場に組合がなくても、個人加盟の地域ユニオン（コミュニティ・ユニオン）に一人で加入し、団体交渉を申し入れることができます。</p>
  <div class="steps" aria-label="団体交渉の流れ">
   <div class="step"><h3>相談したいとき</h3><p>記録があると、事情を伝えやすくなります。加入を会社に知らせるかどうかは、本人が決めます。</p></div>
@@ -1051,7 +1076,7 @@ a{text-decoration-thickness:.09em}
 <section id="world" aria-labelledby="world-h">
  <h2 id="world-h">9. 海外と国連・ILO</h2>
  <p class="sec-summary">国連や海外が、日本に求めることです。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>海外と国連・ILOを見る</summary>
  <article class="card" style="border-top:3px solid var(--purple)">
   <span class="chip c-purple">国連 2022年</span>
   <h3>障害者権利委員会 対日総括所見（第57・58項）</h3>
@@ -1128,7 +1153,7 @@ a{text-decoration-thickness:.09em}
 <section id="voices" aria-labelledby="voices-h">
  <h2 id="voices-h">10. 団体と政党の意見</h2>
  <p class="sec-summary">団体と政党の意見です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>団体と政党の意見を見る</summary>
  <p data-easy="障がい者の団体や、A型の事業者の団体、政党が、公式に発表した意見です。書いてあることを、そのまま書きます。">公式発表に書かれた範囲だけです。評価は加えていません。</p>
  <h3>団体</h3>
  <div class="grid">
@@ -1157,7 +1182,7 @@ a{text-decoration-thickness:.09em}
 <section id="employment" aria-labelledby="employment-h">
  <h2 id="employment-h">11. 障害者雇用と代行サービス</h2>
  <p class="sec-summary">会社での雇用と、代行サービスです。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>障害者雇用と代行サービスを見る</summary>
  <p class="lead">A型は障害福祉サービスです。働く場の多くは、障害者雇用促進法に基づく一般の雇用です。法定雇用率、特例子会社、就労移行・定着支援、合理的配慮、解雇・雇止め、障害者雇用代行サービス（障害者雇用ビジネス）について書きます。事実と、賛否の意見は分けます。</p>
  <div class="grid">
   <article class="card"><p class="num" style="color:var(--blue)">2.7%</p><h3>民間企業の法定雇用率（現在）</h3>
@@ -1366,7 +1391,7 @@ a{text-decoration-thickness:.09em}
 <section id="btype" aria-labelledby="btype-h">
  <h2 id="btype-h">12. B型事業所の資料</h2>
  <p class="sec-summary">B型の工賃と、A型とのちがいです。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>B型の資料を見る</summary>
  <p class="lead">就労継続支援B型は、雇用契約を結ばずに働く場を提供する障害福祉サービスです。もらうお金は工賃です。最低賃金などの労働法の保護は、原則として適用されません。このこと自体が議論になっています。</p>
  <div class="grid">
   <article class="card"><p class="num" style="color:var(--teal)">24,141円</p><h3>B型の平均工賃月額（令和6年度）</h3>
@@ -1663,7 +1688,7 @@ a{text-decoration-thickness:.09em}
 <section id="experts" aria-labelledby="experts-h">
  <h2 id="experts-h">13. 専門家</h2>
  <p class="sec-summary">研究者・専門家の考えです。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>専門家を見る</summary>
  <p class="lead">研究者の本と主張です。出典を付けます。要約は引用ではありません。代行サービスについて直接の発言・論考が確認できていない研究者は、本人の主張として書きません。<span class="badge c-amber">未確認</span></p>
  <div class="grid">
   <article class="card"><span class="chip c-teal">精神障害と就労</span><h3>『精神障害を生きる――就労を通して見た当事者の「生の実践」』</h3>
@@ -1780,7 +1805,7 @@ a{text-decoration-thickness:.09em}
 <section id="thought" aria-labelledby="thought-h">
  <h2 id="thought-h">14. 福祉の考え方の歴史</h2>
  <p class="sec-summary">福祉の考え方の歴史です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>福祉の考え方の歴史を見る</summary>
  <p class="lead">制度・運動・当事者の歴史です。各項目に、A型との関係（解釈）を書きます。</p>
  <div class="diagram" role="img" aria-label="図：救貧と慈善から、ノーマライゼーションと自立生活運動、社会モデルを経て、権利保障へ">
   <div class="box">救貧・慈善<small>劣等処遇・恩恵としての支援</small></div>
@@ -1917,7 +1942,7 @@ a{text-decoration-thickness:.09em}
 <section id="books" aria-labelledby="books-h">
  <h2 id="books-h">15. 本（40冊）</h2>
  <p class="sec-summary">テーマ別の本40冊です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>本40冊を見る</summary>
  <p class="lead">書名・著者・出版社・刊行年と、一言紹介、確認先URLです。アフィリエイトリンクはありません。紹介は要約です。本の主張と、このページの見解は分けてください。制度のルールは刊行時点の記述の場合があります。最新情報は厚生労働省などの一次資料で確かめてください。代行サービスそのものを主題にした単行本は、書誌を確認できなかったため入っていません。<span class="badge c-amber">未確認</span></p>
  <h3>A型・B型・就労継続支援（6冊）</h3><div class="grid">
 <article class="card book-card"><h4>『障害者福祉ビジネス 食いものにされる税金と利用者』市川亨（集英社、2026年）</h4><p>障害福祉サービスをめぐる事業の実態を、制度の穴を突く手口という観点から追うルポルタージュ／新書。A型を含む福祉ビジネスの問題を考える入口として。</p><p><span class="badge c-purple">ジャーナリズムのセクション（第16節）と共通</span></p><p class="src"><a href="https://www.library.pref.miyagi.jp/winj/opac/switch-detail.do?lang=ja&bibid=1180055396">確認先：宮城県図書館 蔵書目録</a></p></article>
@@ -1977,7 +2002,7 @@ a{text-decoration-thickness:.09em}
 <section id="journalism" aria-labelledby="journalism-h">
  <h2 id="journalism-h">16. 報道の記録</h2>
  <p class="sec-summary">新聞・テレビの報道の記録です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>報道の記録を見る</summary>
  <p class="lead">報道の記録です。事実・解釈・未確認を分けます。</p>
  <div class="grid">
   <article class="card"><span class="chip c-orange">共同通信</span><h3>共同通信の社会保障取材と『障害者福祉ビジネス』</h3>
@@ -2198,7 +2223,7 @@ a{text-decoration-thickness:.09em}
 <section id="db" aria-labelledby="db-h">
  <h2 id="db-h">17. 資料を探す</h2>
  <p class="sec-summary">資料を、言葉やタグで探せます。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>資料を検索する</summary>
  <p data-easy="資料が273件あります。言葉で探したり、色のボタンを押して絞ったりできます。「くわしく」を押すと、説明と出典が見えます。">273件あります。本40冊も入っています。言葉で探せます。タグでも絞れます。「くわしく」を押すと、概要と出典が見えます。</p>
  <div class="searchbar">
   <label for="dbSearch"><strong>キーワード</strong></label>
@@ -2213,7 +2238,7 @@ a{text-decoration-thickness:.09em}
 <section id="links" aria-labelledby="links-h">
  <h2 id="links-h">18. リンク集</h2>
  <p class="sec-summary">資料へのリンク集です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>リンク集を見る</summary>
  <p class="lead">10分類、98件です。2026年12月29日に開通を確かめた50件と、これまでの資料リンクを合わせました。重複は除いています。相談先は公的窓口と全国的な相談先だけです。地域のユニオンの探し方は第3節・第8節へ。リンク先は変わることがあります。</p>
  <div class="grid">
 <article class="card"><h3>行政（16件）</h3><ul class="link-list"><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/">厚生労働省「障害者福祉」</a> — 障害福祉施策の入口。制度・通知・資料への案内。</li>
@@ -2330,7 +2355,7 @@ a{text-decoration-thickness:.09em}
 <section id="feedback" aria-labelledby="feedback-h">
  <h2 id="feedback-h">19. 意見・修正</h2>
  <p class="sec-summary">まちがいの指摘や提案を送る欄です。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <details class="fold"><summary>意見・修正の送り方を見る</summary>
  <p data-easy="まちがいを見つけたら、教えてください。入れてほしい資料や、読みにくいところも教えてください。名前や住所は書かなくて大丈夫です。">まちがいの指摘、入れてほしい資料、読みにくいところを教えてください。名前・住所・電話番号は書かないでください。匿名でかまいません。</p>
  <div class="grid">
   <article class="card"><span class="chip c-pink">送り方</span><h3>いまの送り方</h3>
@@ -2437,11 +2462,180 @@ a{text-decoration-thickness:.09em}
 <section id="fraud" aria-labelledby="fraud-h">
  <h2 id="fraud-h">20. 不正・処分一覧</h2>
  <p class="sec-summary">処分を受けた事業所の記録です。名前で探せます。</p>
- <details class="fold"><summary>くわしく見る</summary>
- <p class="lead" data-easy="ここは、役所から処分を受けた事業所や、裁判で負けた事業所の記録です。名前が変わっても、前の名前や代表の人の名前で探せます。うわさは書きません。役所や裁判、新聞で確かめられたことだけを書きます。">指定取消などの行政処分、判決、公的発表で確認できた不正・虐待・解雇の記録です。法人名・代表者名・所在地・出典を付けます。名前が変わっても、旧社名・ブランド名・代表者名・関連法人からたどれます。経歴が見えなくなること（経歴ロンダリング）を防ぐためです。利用する前に、見学の前に、名前を検索してください。</p>
+ <details class="fold"><summary>一覧と調べ方を見る</summary>
+ <p class="lead" data-easy="役所から処分を受けた事業所や、裁判で負けた事業所の記録です。うわさは書きません。">処分・判決・公的発表で確認できた記録です。うわさは書きません。</p>
+ <h3>記録の一覧</h3>
+ <div class="searchbar" role="search">
+  <label for="fraudSearch">事業所名・法人名・代表者名・地名で検索</label>
+  <input id="fraudSearch" type="search" placeholder="例：絆ホールディングス／恵／仙台／指定取消" autocomplete="off">
+ </div>
+ <div class="tagrow" role="group" aria-label="区分で絞り込む" id="fraudFilters">
+  <button type="button" class="btn" data-fcat="all" aria-pressed="true">すべて</button>
+  <button type="button" class="btn" data-fcat="shobun" aria-pressed="false">行政処分（確定）</button>
+  <button type="button" class="btn" data-fcat="hanketsu" aria-pressed="false">判決</button>
+  <button type="button" class="btn" data-fcat="yogi" aria-pressed="false">容疑・係争（未確定）</button>
+  <button type="button" class="btn" data-fcat="kozo" aria-pressed="false">チェーン・本部の構造記録</button>
+ </div>
+ <p class="note" id="fraudCount" aria-live="polite"></p>
 
- <div class="disclaimer"><strong>判断について：</strong>公的発表・公表情報・出典のある報道をもとにした、事業所選びの材料です。事業所・法人が健全かどうか、将来続くかどうか、利用してよいかどうかは保証できません。最終的な判断の責任も負えません。数値には時点と定義があります。処分・財務・評判は変わります。契約の前に、WAM NET公表情報、重要事項説明書、契約書の原本を確かめてください。相談先は第3節にあります。まちがいの指摘は<a href="#feedback">第19節</a>へ、出典URLつきでお願いします。</div>
+ <!-- 個別リンクの付け方：id="fraud-YYYYMMDD-事業所名のローマ字"。日付は処分・判決・公表・確認の日。一度付けたidは変えない（過去の投稿リンクが切れるため）。投稿文コピーと比較表のリンクも同じidにそろえる。 -->
+ <div class="grid fraud-grid" id="fraudGrid">
 
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20260501-kizuna-holdings">
+   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年5月1日効力</span>
+   <h3>絆ホールディングス・グループ4法人（大阪市・A型）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20260501-kizuna-holdings">#fraud-20260501-kizuna-holdings</a></p>
+   <dl class="fraud-dl">
+    <dt>運営法人と代表者</dt><dd>NPO法人リアン（代表理事 吉田倫子）／株式会社レーヴ（代表取締役 末藤隆行）／株式会社リベラーラ（代表取締役 住吉健太郎）／株式会社JOB connect（代表取締役 西弘二）。親会社は株式会社絆ホールディングス（代表取締役 下川弘美、2012年設立、資本金2,000万円、法人番号5120001168349、大阪市中央区内本町1-2-8）。一般社団法人KIZUNAとの資本・人物関係は未確認のため別法人として扱う。資本・人物関係は下の関係図2参照。</dd>
+    <dt>事業所</dt><dd>リアン内本町（大阪市中央区内本町1-2-8 TSKビル2階）ほかA型4事業所</dd>
+    <dt>処分</dt><dd>大阪市が指定取消（効力発生2026年5月1日）。訓練等給付費110億7,650万7,073円（加算額含む）の返還請求。</dd>
+    <dt>理由</dt><dd>「36ヶ月プロジェクト」のもと、A型利用に戻ることを前提にした自社雇用で就労移行支援体制加算を請求したことは、定着支援体制の評価に当たらず不正請求と大阪市が認定（2024年4月〜2026年1月）。全国の不正受給総額は約150億円と報じられた。</dd>
+    <dt>その後・反論</dt><dd>大阪市は2026年4月30日、運営法人の元代表ら5人を詐欺容疑で告訴したと報じられた（刑事責任は未確定）。絆ホールディングスほかは2026年11月2日に破産開始決定。会社側は「見解を異にする部分がある」とし、法的手続きで主張するとしていた。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.city.osaka.lg.jp/fukushi/page/0000675617.html">大阪市「障がい福祉サービス事業者の指定の取消し及び訓練等給付費の返還請求について」</a>／<a href="https://topics.smt.docomo.ne.jp/article/tsr_net/business/tsr_net-1203398">東京商工リサーチ速報（破産開始決定）</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【不正・処分一覧】絆ホールディングス・グループ4法人（大阪市・A型）&#10;大阪市が指定取消（2026年5月1日効力）、返還請求110億7,650万円。就労移行支援体制加算の不正請求と認定。代表者名・経過・出典はリファレンス第20節に記録。&#10;出典：大阪市 https://www.city.osaka.lg.jp/fukushi/page/0000675617.html&#10;記録：https://comadren.github.io/reference/#fraud-20260501-kizuna-holdings">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20261222-asitano-nagamachi">
+   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月22日処分</span>
+   <h3>しごとLaboアシタノ長町（仙台市・A型／合同会社SIN）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261222-asitano-nagamachi">#fraud-20261222-asitano-nagamachi</a></p>
+   <dl class="fraud-dl">
+    <dt>運営法人</dt><dd>合同会社SIN（法人所在地：大阪府大阪市大正区千島3-11-13 グリタビル2階）。代表者名は公表資料で未確認。</dd>
+    <dt>事業所</dt><dd>宮城県仙台市太白区長町南1-4-7 エルシャフト1階（就労継続支援A型）</dd>
+    <dt>処分</dt><dd>仙台市が2026年12月22日に指定取消（効力発生2026年12月30日）。返還と加算額の支払いを求める。</dd>
+    <dt>理由</dt><dd>就労移行支援体制加算の届出で就労定着者3名中2名を事実なく計上し、2026年4〜10月分の訓練等給付費約700万円を不正請求・一部受領。在籍証明書と状況記録シートを偽造して市の調査に提出（障害者総合支援法第50条第1項第6号・第11号）。利用者は12月末までに他事業所へ移行調整済みと市が説明。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.city.sendai.jp/shogaishien-shido/gyouseishobun/2026-2.html">仙台市 2026年12月22日「障害福祉サービス事業者に対する行政処分について」</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【A型指定取消】仙台市太白区「しごとLaboアシタノ長町」（合同会社SIN）&#10;2026年12月22日処分・12月30日効力発生。就労移行支援体制加算の虚偽届出と書類偽造で約700万円を不正請求。&#10;出典：仙台市 https://www.city.sendai.jp/shogaishien-shido/gyouseishobun/2026-2.html&#10;記録：https://comadren.github.io/reference/#fraud-20261222-asitano-nagamachi">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20240202-megumi">
+   <span class="chip c-pink">行政処分・過大徴収</span><span class="badge">2024年2月2日発表</span>
+   <h3>株式会社恵（グループホーム「恵」全国展開）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20240202-megumi">#fraud-20240202-megumi</a></p>
+   <dl class="fraud-dl">
+    <dt>運営法人と代表者</dt><dd>株式会社恵（代表取締役 中出了輔、所在地：東京都港区芝5-3-2 +SHIFT MITA 6F）</dd>
+    <dt>事業</dt><dd>障害者向けグループホーム（共同生活援助）を全国約100か所で運営と報じられた。</dd>
+    <dt>確認された事実</dt><dd>愛知県内のグループホーム26事業所で食材料費の過大徴収総額2億1,799万1,943円が確定（愛知県・名古屋市等、2024年2月2日発表）。会社は2024年1月までにほとんどの利用者へ返金したと報告。関東信越厚生局は2024年6月26日、業務管理体制について改善命令。千葉県は2024年12月26日、県内事業所に指定の一部効力停止などの処分（過大徴収・虚偽報告・不正請求）。愛知県と名古屋市は県内5事業所の指定取消の方針と報じられ、厚労省は組織的関与として連座制適用の方針と報じられた。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.pref.aichi.jp/press-release/20240202kansa-shidou.html">愛知県 2024年2月2日発表</a>／<a href="https://kouseikyoku.mhlw.go.jp/kantoshinetsu/kenko_fukushi/sogoshien_00001.html">関東信越厚生局 改善命令</a>／<a href="https://www.pref.chiba.lg.jp/shoji/press/2024/megumi.html">千葉県 2024年12月26日発表</a>／<a href="https://newsdig.tbs.co.jp/articles/-/1253420?display=1">TBS NEWS DIG（指定取消・連座制の方針報道）</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【不正・処分一覧】株式会社恵（代表取締役 中出了輔）グループホーム「恵」&#10;愛知県内で食材料費の過大徴収2億1,799万円が確定（2024年）。改善命令・効力停止処分、指定取消と連座制の方針も報じられた。&#10;出典：愛知県 https://www.pref.aichi.jp/press-release/20240202kansa-shidou.html&#10;記録：https://comadren.github.io/reference/#fraud-20240202-megumi">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="kozo" id="fraud-20261230-anispi-holdings">
+   <span class="chip c-purple">構造記録・処分未確認</span><span class="badge">フランチャイズ本部・2026年12月30日確認</span>
+   <h3>株式会社アニスピホールディングス（「わおん」「にゃおん」）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261230-anispi-holdings">#fraud-20261230-anispi-holdings</a></p>
+   <dl class="fraud-dl">
+    <dt>法人と代表者</dt><dd>株式会社アニスピホールディングス（代表取締役社長兼会長 藤田英明、本社：東京都千代田区）。2016年に株式会社CARE PETSとして設立、2019年8月1日に現社名へ変更。2023年4月1日からリネットジャパングループ株式会社の完全子会社。藤田英明氏は一般社団法人全国障害福祉事業者連盟の代表理事も務める。</dd>
+    <dt>事業の形</dt><dd>ペット共生型障がい者グループホーム「わおん（WAON）」「にゃおん（NYAON）」を、レベニューシェア方式・フランチャイズで全国展開するチェーン本部。加盟する運営法人が各地で事業所を開設する形のため、問題が起きたときに「本部」「加盟法人」「事業所」の責任の所在が見えにくくなりやすい。</dd>
+    <dt>処分について</dt><dd>このページでは、アニスピホールディングス自体への行政処分は確認できていません（2026年12月30日時点）。ここに載せるのは処分の記録ではなく、本部・加盟法人・ブランド名の関係を残し、利用者や家族が運営法人の経歴をたどれるようにするための構造記録です。加盟事業所で処分が確認できた場合は、運営法人名で別カードに記録します。</dd>
+    <dt>確認のポイント</dt><dd>見学・契約の前に、①実際の運営法人名と代表者名、②本部との契約関係（加盟か直営か）、③食費・日用品費などの徴収額と実費の内訳、④退去時の手続き、を書面で確かめてください。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%8B%E3%82%B9%E3%83%94%E3%83%9B%E3%83%BC%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B9">アニスピホールディングス（Wikipedia、沿革・代表者）</a>／<a href="https://www.yumexia-job.com/info/interview/fujita-hideaki/">藤田英明氏インタビュー（全国障害福祉事業者連盟代表理事）</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【構造記録】株式会社アニスピホールディングス（代表 藤田英明）「わおん」「にゃおん」&#10;グループホームのフランチャイズ本部。本部自体への行政処分は未確認のため、処分ではなく本部・加盟法人・ブランドの関係を記録。契約前に運営法人名と徴収額の内訳確認を。&#10;出典：https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%8B%E3%82%B9%E3%83%94%E3%83%9B%E3%83%BC%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B9&#10;記録：https://comadren.github.io/reference/#fraud-20261230-anispi-holdings">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20261211-group-home-suncity">
+   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月11日処分</span>
+   <h3>グループホームサンシティ（栃木県小山市／東都社会福祉株式会社）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261211-group-home-suncity">#fraud-20261211-group-home-suncity</a></p>
+   <dl class="fraud-dl">
+    <dt>運営法人</dt><dd>東都社会福祉株式会社。代表者名は公表資料で未確認。</dd>
+    <dt>事業所</dt><dd>栃木県小山市宮本町3-1-21（共同生活援助・短期入所）</dd>
+    <dt>処分</dt><dd>栃木県が2026年12月11日に指定取消（効力発生2027年4月1日）。</dd>
+    <dt>理由</dt><dd>県は職員5名による利用者2名への身体的虐待13件（1週間）を確認し、うち1件は職員が身体で押さえつけて行動制限し死亡させたと認定。虐待の市町村への通報もなかった。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.pref.tochigi.lg.jp/e05/houdou/houdou/2026_1211_shobun.html">栃木県「指定障害福祉サービス事業者の行政処分について」</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【グループホーム指定取消】栃木県小山市「グループホームサンシティ」（東都社会福祉）&#10;2026年12月11日処分。県は身体的虐待13件を確認、うち1件で利用者が死亡したと認定。通報もなし。&#10;出典：栃木県 https://www.pref.tochigi.lg.jp/e05/houdou/houdou/2026_1211_shobun.html&#10;記録：https://comadren.github.io/reference/#fraud-20261211-group-home-suncity">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20261223-maruki-craft">
+   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月23日通知</span>
+   <h3>マルキ・クラフト（愛知県岡崎市・B型／Maruki Craft）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261223-maruki-craft">#fraud-20261223-maruki-craft</a></p>
+   <dl class="fraud-dl">
+    <dt>運営</dt><dd>Maruki Craft。代表者名は公表資料で未確認。</dd>
+    <dt>事業所</dt><dd>愛知県岡崎市羽根1（就労継続支援B型）</dd>
+    <dt>処分</dt><dd>岡崎市が2026年12月23日に指定取消を通知（2027年2月1日から）。加算金含む2,132万円余の返還請求。</dd>
+    <dt>理由</dt><dd>2021年11月〜2023年7月に、指定を受けた事業所とは別の場所で5人の利用者にサービスを提供し、本来請求できない報酬を得ていたと市が認定。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://biz.chunichi.co.jp/news/article/10/135563/">中日BIZナビ</a>／<a href="https://news.web.nhk/newsweb/na/nd-20261223de96399">NHK</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【B型指定取消】愛知県岡崎市「マルキ・クラフト」&#10;指定事業所とは別の場所でサービスを提供し給付費を不正受給。2026年12月23日に取消通知、加算含む2,132万円余の返還請求。&#10;出典：中日BIZナビ https://biz.chunichi.co.jp/news/article/10/135563/&#10;記録：https://comadren.github.io/reference/#fraud-20261223-maruki-craft">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20261218-happiness-job-center-ichinomiya">
+   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月18日処分</span>
+   <h3>ハピネスジョブセンター 一宮（愛知県一宮市・就労移行支援／株式会社ケアマイル）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261218-happiness-job-center-ichinomiya">#fraud-20261218-happiness-job-center-ichinomiya</a></p>
+   <dl class="fraud-dl">
+    <dt>運営法人</dt><dd>株式会社ケアマイル。代表者名は公表資料で未確認。</dd>
+    <dt>事業所</dt><dd>愛知県一宮市森本4-13-8（就労移行支援）</dd>
+    <dt>処分</dt><dd>一宮市が2026年12月18日に指定取消（効力発生2027年1月29日）。</dd>
+    <dt>理由</dt><dd>架空記録・記録改変による不正請求67,592,604円（加算27,037,041円）ほか、人員・運営基準違反、虚偽報告。実際には就職していない利用者を関連会社等に就職した扱いにして利用期間を不正に延長したともされる。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.city.ichinomiya.aichi.jp/shisei/houdouhappyo/1068631/1076838/1077684.html">一宮市 2026年12月18日報道発表</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【就労移行支援 指定取消】愛知県一宮市「ハピネスジョブセンター 一宮」（株式会社ケアマイル）&#10;2026年12月18日処分。架空記録などによる不正請求約6,759万円。&#10;出典：一宮市 https://www.city.ichinomiya.aichi.jp/shisei/houdouhappyo/1068631/1076838/1077684.html&#10;記録：https://comadren.github.io/reference/#fraud-20261218-happiness-job-center-ichinomiya">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="shobun" id="fraud-20261224-mirai">
+   <span class="chip c-pink">行政処分</span><span class="badge">2026年12月24日公表</span>
+   <h3>放課後等デイサービスみらい（愛知県刈谷市）ほか同月処分</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261224-mirai">#fraud-20261224-mirai</a></p>
+   <dl class="fraud-dl">
+    <dt>みらい</dt><dd>愛知県刈谷市東境町昭山53-4「放課後等デイサービスみらい」指定取消（愛知県2026年12月24日公表、不正受給6,369,567円、加算含む8,917,393円）。</dd>
+    <dt>ドリームるんるんこじかの部屋</dt><dd>鹿児島市易居町（運営：Realize）2026年12月24日処分、約833万円返還と報道。</dd>
+    <dt>きらめきヴィレッジ</dt><dd>岡山県倉敷市グループホーム（日本総合マネジメント）指定取消（2027年3月31日付）、不正受給約57万円と報道。</dd>
+    <dt>代表者名</dt><dd>いずれも公表資料で未確認。確認でき次第追記します。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.pref.aichi.jp/press-release/shogai-shobun20261224.html">愛知県 2026年12月24日公表</a>／<a href="https://newsdig.tbs.co.jp/articles/mbc/3185430?page=2">MBC（TBS NEWS DIG）</a>／<a href="https://news.ntv.co.jp/n/rnc/category/society/rn8f1cfb28c1324f9b916731c3b04e45ff">RNC</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【行政処分】愛知県刈谷市「放課後等デイサービスみらい」指定取消（2026年12月24日公表、不正受給約637万円）。同月の鹿児島・倉敷の処分とあわせてリファレンス第20節に記録。&#10;出典：愛知県 https://www.pref.aichi.jp/press-release/shogai-shobun20261224.html&#10;記録：https://comadren.github.io/reference/#fraud-20261224-mirai">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="yogi" id="fraud-20261226-include-honbetsu">
+   <span class="chip c-amber">容疑・未確定</span><span class="badge">2026年12月26日再逮捕</span>
+   <h3>インクルード（北海道本別町・障害者支援施設）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261226-include-honbetsu">#fraud-20261226-include-honbetsu</a></p>
+   <dl class="fraud-dl">
+    <dt>施設</dt><dd>北海道本別町上本別の障害者支援施設「インクルード」</dd>
+    <dt>報道内容</dt><dd>理事長（40）と副理事長（47）が、2026年12月9日に利用者の男性の手足をタオルと粘着テープで縛ったとして不法逮捕容疑で12月26日に再逮捕。2人は容疑を認めていると報道。氏名は報道で公表されていないため、ここには書きません。</dd>
+    <dt>状態</dt><dd>起訴・判決・行政処分は未確定。確定した事実として扱わないでください。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://news.ntv.co.jp/category/society/st7bea13a9ef8c4c058c0a6daed6944da7">STVニュース北海道 2026年12月27日配信</a>／<a href="https://newsdig.tbs.co.jp/articles/hbc/3186859?display=1">HBC</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【再逮捕・容疑】北海道本別町「インクルード」理事長・副理事長&#10;利用者の手足をタオルと粘着テープで縛ったとして不法逮捕容疑で2026年12月26日に再逮捕。容疑段階です。&#10;出典：STV https://news.ntv.co.jp/category/society/st7bea13a9ef8c4c058c0a6daed6944da7&#10;記録：https://comadren.github.io/reference/#fraud-20261226-include-honbetsu">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="hanketsu" id="fraud-20261203-cocopia-works">
+   <span class="chip c-blue">判決</span><span class="badge">2026年12月3日判決</span>
+   <h3>株式会社ココピアワークス（神奈川県鎌倉市・A型）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261203-cocopia-works">#fraud-20261203-cocopia-works</a></p>
+   <dl class="fraud-dl">
+    <dt>法人</dt><dd>株式会社ココピアワークス（本社・神奈川県鎌倉市）。代表者名は公表資料で未確認。</dd>
+    <dt>判決</dt><dd>横浜地裁が利用契約解除と雇止めを無効とし、未払い賃金約300万円の支払いを命じたと報じられた。労働時間を延ばすよう求めること自体が正当な要求であること、サービス契約が続く間は雇用契約更新への合理的期待があることが骨子。<span class="badge c-amber">判決文原典は未確認</span></dd>
+   </dl>
+   <p class="src">出典：<a href="https://www.ben54.jp/news/4173">弁護士ドットコムニュース</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【判決】株式会社ココピアワークス（鎌倉市・A型）&#10;横浜地裁2026年12月3日、利用契約解除と雇止めを無効とし未払い賃金約300万円の支払いを命令と報道。&#10;出典：弁護士ドットコム https://www.ben54.jp/news/4173&#10;記録：https://comadren.github.io/reference/#fraud-20261203-cocopia-works">投稿文をコピー</button>
+  </article>
+
+  <article class="card fraud-card" data-cat="hanketsu" id="fraud-20210428-neo-unit-emisia">
+   <span class="chip c-blue">判決</span><span class="badge">2021年4月28日判決</span>
+   <h3>株式会社ネオユニット（札幌市・A型事業所エミシア）</h3>
+   <p class="fraud-permalink">個別リンク：<a href="#fraud-20210428-neo-unit-emisia">#fraud-20210428-neo-unit-emisia</a></p>
+   <dl class="fraud-dl">
+    <dt>法人・事業所</dt><dd>株式会社ネオユニットが運営した札幌市東区のA型事業所エミシア（2017年4月30日閉鎖・解雇）。代表者名は公表資料で未確認。</dd>
+    <dt>判決</dt><dd>札幌高裁（2021年4月28日）は、障害特性を踏まえた説明と理解を得る努力など解雇回避努力が不十分として解雇を無効とし、慰謝料各30万円・弁護士費用各3万円を認めたと紹介されている。行政処分があったかは<span class="badge c-amber">未確認</span>。</dd>
+   </dl>
+   <p class="src">出典：<a href="https://fukushi-note.com/blog/hanrei-shuro-a-jigyosho-heisa-kaiko/">判例解説</a>／<a href="https://www.dpi-japan.org/hokkaido/shiryo/soukai/16/gian01.pdf">DPI北海道資料</a></p>
+   <button type="button" class="btn fraud-copy" data-post="【判決】株式会社ネオユニット（札幌市・A型エミシア閉鎖）&#10;札幌高裁2021年4月28日、解雇回避努力が不十分として解雇を無効と判断。&#10;出典：判例解説 https://fukushi-note.com/blog/hanrei-shuro-a-jigyosho-heisa-kaiko/&#10;記録：https://comadren.github.io/reference/#fraud-20210428-neo-unit-emisia">投稿文をコピー</button>
+  </article>
+
+ </div>
+ <p class="note" id="fraudEmpty" hidden>該当する記録がありません。名前の表記（漢字・カタカナ・旧社名）を変えて検索するか、出典URLつきで<a href="#feedback">第19節</a>から情報提供してください。</p>
+ <span class="share-status" id="fraudCopyStatus" aria-live="polite"></span>
+
+ 
+ <details class="guide"><summary>調べ方ガイド（名前検索・比較表・WAM NET・スコア・財務）</summary>
  <h3 id="dossier-h">名前を入れて調べる</h3>
  <p>事業所名、法人名、ブランド名、代表者名のどれかを入れてください。登録済みの処分歴・資本／人物関係と、WAM NET・法人番号・Googleクチコミ・公開SNSへのリンクが出ます。登録がない事業所でも、下のリンクから調べられます。入力した名前はこの画面の中だけです。送信されません。</p>
  <div class="searchbar" role="search">
@@ -2673,195 +2867,8 @@ a{text-decoration-thickness:.09em}
 
 
 
- <div class="grid">
-  <article class="card"><span class="chip c-pink">掲載の基準</span><h3>うわさは載せません</h3>
-   <ul>
-    <li><strong>行政処分・判決・公的発表</strong>で確認できた事実を中心に載せます。</li>
-    <li>逮捕・容疑の段階は「容疑・未確定」と書き、確定した事実とは分けます。</li>
-    <li>事業者側の反論・見解、その後の経過（破産・事業譲渡・返還など）も併記します。</li>
-    <li>口コミ・匿名の評判・SNSの投稿だけでは載せません。出典URLのある情報提供は<a href="#feedback">第19節</a>へ。</li>
-    <li>代表者名は、処分発表や公式資料で公表されたものだけを書きます。公表されていない場合は「公表資料で未確認」と書きます。</li>
-   </ul></article>
-  <article class="card"><span class="chip c-teal">使い方</span><h3>名前が変わっても追えるように</h3>
-   <ul>
-    <li>下の検索欄に、事業所名・法人名・代表者名・ブランド名・地名のどれを入れても探せます。</li>
-    <li>各カードの「投稿文をコピー」で、出典と個別リンクつきの短い紹介文をコピーできます（毎日の投稿用）。</li>
-    <li>個別リンクは「処分・判決・公表などの日付＋事業所名」です（例：<a href="#fraud-20261222-asitano-nagamachi">#fraud-20261222-asitano-nagamachi</a>）。連番ではないので、途中に記録を足しても、過去の投稿のリンクは変わりません。踏むと、その記録のカードに直接飛びます。</li>
-    <li>気になる事業所は、法人番号・旧社名・関連法人・フランチャイズ本部もあわせて確かめてください（下のチェックリスト）。</li>
-    <li>相談したい場合は、<a href="#help">第3節「相談したいとき」</a>に相談先の情報があります。</li>
-   </ul></article>
- </div>
-
- <div class="searchbar" role="search">
-  <label for="fraudSearch">事業所名・法人名・代表者名・地名で検索</label>
-  <input id="fraudSearch" type="search" placeholder="例：絆ホールディングス／恵／仙台／指定取消" autocomplete="off">
- </div>
- <div class="tagrow" role="group" aria-label="区分で絞り込む" id="fraudFilters">
-  <button type="button" class="btn" data-fcat="all" aria-pressed="true">すべて</button>
-  <button type="button" class="btn" data-fcat="shobun" aria-pressed="false">行政処分（確定）</button>
-  <button type="button" class="btn" data-fcat="hanketsu" aria-pressed="false">判決</button>
-  <button type="button" class="btn" data-fcat="yogi" aria-pressed="false">容疑・係争（未確定）</button>
-  <button type="button" class="btn" data-fcat="kozo" aria-pressed="false">チェーン・本部の構造記録</button>
- </div>
- <p class="note" id="fraudCount" aria-live="polite"></p>
-
- <!-- 個別リンクの付け方：id="fraud-YYYYMMDD-事業所名のローマ字"。日付は処分・判決・公表・確認の日。一度付けたidは変えない（過去の投稿リンクが切れるため）。投稿文コピーと比較表のリンクも同じidにそろえる。 -->
- <div class="grid fraud-grid" id="fraudGrid">
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20260501-kizuna-holdings">
-   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年5月1日効力</span>
-   <h3>絆ホールディングス・グループ4法人（大阪市・A型）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20260501-kizuna-holdings">#fraud-20260501-kizuna-holdings</a></p>
-   <dl class="fraud-dl">
-    <dt>運営法人と代表者</dt><dd>NPO法人リアン（代表理事 吉田倫子）／株式会社レーヴ（代表取締役 末藤隆行）／株式会社リベラーラ（代表取締役 住吉健太郎）／株式会社JOB connect（代表取締役 西弘二）。親会社は株式会社絆ホールディングス（代表取締役 下川弘美、2012年設立、資本金2,000万円、法人番号5120001168349、大阪市中央区内本町1-2-8）。一般社団法人KIZUNAとの資本・人物関係は未確認のため別法人として扱う。資本・人物関係は下の関係図2参照。</dd>
-    <dt>事業所</dt><dd>リアン内本町（大阪市中央区内本町1-2-8 TSKビル2階）ほかA型4事業所</dd>
-    <dt>処分</dt><dd>大阪市が指定取消（効力発生2026年5月1日）。訓練等給付費110億7,650万7,073円（加算額含む）の返還請求。</dd>
-    <dt>理由</dt><dd>「36ヶ月プロジェクト」のもと、A型利用に戻ることを前提にした自社雇用で就労移行支援体制加算を請求したことは、定着支援体制の評価に当たらず不正請求と大阪市が認定（2024年4月〜2026年1月）。全国の不正受給総額は約150億円と報じられた。</dd>
-    <dt>その後・反論</dt><dd>大阪市は2026年4月30日、運営法人の元代表ら5人を詐欺容疑で告訴したと報じられた（刑事責任は未確定）。絆ホールディングスほかは2026年11月2日に破産開始決定。会社側は「見解を異にする部分がある」とし、法的手続きで主張するとしていた。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.city.osaka.lg.jp/fukushi/page/0000675617.html">大阪市「障がい福祉サービス事業者の指定の取消し及び訓練等給付費の返還請求について」</a>／<a href="https://topics.smt.docomo.ne.jp/article/tsr_net/business/tsr_net-1203398">東京商工リサーチ速報（破産開始決定）</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【不正・処分一覧】絆ホールディングス・グループ4法人（大阪市・A型）&#10;大阪市が指定取消（2026年5月1日効力）、返還請求110億7,650万円。就労移行支援体制加算の不正請求と認定。代表者名・経過・出典はリファレンス第20節に記録。&#10;出典：大阪市 https://www.city.osaka.lg.jp/fukushi/page/0000675617.html&#10;記録：https://comadren.github.io/reference/#fraud-20260501-kizuna-holdings">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20261222-asitano-nagamachi">
-   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月22日処分</span>
-   <h3>しごとLaboアシタノ長町（仙台市・A型／合同会社SIN）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261222-asitano-nagamachi">#fraud-20261222-asitano-nagamachi</a></p>
-   <dl class="fraud-dl">
-    <dt>運営法人</dt><dd>合同会社SIN（法人所在地：大阪府大阪市大正区千島3-11-13 グリタビル2階）。代表者名は公表資料で未確認。</dd>
-    <dt>事業所</dt><dd>宮城県仙台市太白区長町南1-4-7 エルシャフト1階（就労継続支援A型）</dd>
-    <dt>処分</dt><dd>仙台市が2026年12月22日に指定取消（効力発生2026年12月30日）。返還と加算額の支払いを求める。</dd>
-    <dt>理由</dt><dd>就労移行支援体制加算の届出で就労定着者3名中2名を事実なく計上し、2026年4〜10月分の訓練等給付費約700万円を不正請求・一部受領。在籍証明書と状況記録シートを偽造して市の調査に提出（障害者総合支援法第50条第1項第6号・第11号）。利用者は12月末までに他事業所へ移行調整済みと市が説明。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.city.sendai.jp/shogaishien-shido/gyouseishobun/2026-2.html">仙台市 2026年12月22日「障害福祉サービス事業者に対する行政処分について」</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【A型指定取消】仙台市太白区「しごとLaboアシタノ長町」（合同会社SIN）&#10;2026年12月22日処分・12月30日効力発生。就労移行支援体制加算の虚偽届出と書類偽造で約700万円を不正請求。&#10;出典：仙台市 https://www.city.sendai.jp/shogaishien-shido/gyouseishobun/2026-2.html&#10;記録：https://comadren.github.io/reference/#fraud-20261222-asitano-nagamachi">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20240202-megumi">
-   <span class="chip c-pink">行政処分・過大徴収</span><span class="badge">2024年2月2日発表</span>
-   <h3>株式会社恵（グループホーム「恵」全国展開）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20240202-megumi">#fraud-20240202-megumi</a></p>
-   <dl class="fraud-dl">
-    <dt>運営法人と代表者</dt><dd>株式会社恵（代表取締役 中出了輔、所在地：東京都港区芝5-3-2 +SHIFT MITA 6F）</dd>
-    <dt>事業</dt><dd>障害者向けグループホーム（共同生活援助）を全国約100か所で運営と報じられた。</dd>
-    <dt>確認された事実</dt><dd>愛知県内のグループホーム26事業所で食材料費の過大徴収総額2億1,799万1,943円が確定（愛知県・名古屋市等、2024年2月2日発表）。会社は2024年1月までにほとんどの利用者へ返金したと報告。関東信越厚生局は2024年6月26日、業務管理体制について改善命令。千葉県は2024年12月26日、県内事業所に指定の一部効力停止などの処分（過大徴収・虚偽報告・不正請求）。愛知県と名古屋市は県内5事業所の指定取消の方針と報じられ、厚労省は組織的関与として連座制適用の方針と報じられた。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.pref.aichi.jp/press-release/20240202kansa-shidou.html">愛知県 2024年2月2日発表</a>／<a href="https://kouseikyoku.mhlw.go.jp/kantoshinetsu/kenko_fukushi/sogoshien_00001.html">関東信越厚生局 改善命令</a>／<a href="https://www.pref.chiba.lg.jp/shoji/press/2024/megumi.html">千葉県 2024年12月26日発表</a>／<a href="https://newsdig.tbs.co.jp/articles/-/1253420?display=1">TBS NEWS DIG（指定取消・連座制の方針報道）</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【不正・処分一覧】株式会社恵（代表取締役 中出了輔）グループホーム「恵」&#10;愛知県内で食材料費の過大徴収2億1,799万円が確定（2024年）。改善命令・効力停止処分、指定取消と連座制の方針も報じられた。&#10;出典：愛知県 https://www.pref.aichi.jp/press-release/20240202kansa-shidou.html&#10;記録：https://comadren.github.io/reference/#fraud-20240202-megumi">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="kozo" id="fraud-20261230-anispi-holdings">
-   <span class="chip c-purple">構造記録・処分未確認</span><span class="badge">フランチャイズ本部・2026年12月30日確認</span>
-   <h3>株式会社アニスピホールディングス（「わおん」「にゃおん」）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261230-anispi-holdings">#fraud-20261230-anispi-holdings</a></p>
-   <dl class="fraud-dl">
-    <dt>法人と代表者</dt><dd>株式会社アニスピホールディングス（代表取締役社長兼会長 藤田英明、本社：東京都千代田区）。2016年に株式会社CARE PETSとして設立、2019年8月1日に現社名へ変更。2023年4月1日からリネットジャパングループ株式会社の完全子会社。藤田英明氏は一般社団法人全国障害福祉事業者連盟の代表理事も務める。</dd>
-    <dt>事業の形</dt><dd>ペット共生型障がい者グループホーム「わおん（WAON）」「にゃおん（NYAON）」を、レベニューシェア方式・フランチャイズで全国展開するチェーン本部。加盟する運営法人が各地で事業所を開設する形のため、問題が起きたときに「本部」「加盟法人」「事業所」の責任の所在が見えにくくなりやすい。</dd>
-    <dt>処分について</dt><dd>このページでは、アニスピホールディングス自体への行政処分は確認できていません（2026年12月30日時点）。ここに載せるのは処分の記録ではなく、本部・加盟法人・ブランド名の関係を残し、利用者や家族が運営法人の経歴をたどれるようにするための構造記録です。加盟事業所で処分が確認できた場合は、運営法人名で別カードに記録します。</dd>
-    <dt>確認のポイント</dt><dd>見学・契約の前に、①実際の運営法人名と代表者名、②本部との契約関係（加盟か直営か）、③食費・日用品費などの徴収額と実費の内訳、④退去時の手続き、を書面で確かめてください。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%8B%E3%82%B9%E3%83%94%E3%83%9B%E3%83%BC%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B9">アニスピホールディングス（Wikipedia、沿革・代表者）</a>／<a href="https://www.yumexia-job.com/info/interview/fujita-hideaki/">藤田英明氏インタビュー（全国障害福祉事業者連盟代表理事）</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【構造記録】株式会社アニスピホールディングス（代表 藤田英明）「わおん」「にゃおん」&#10;グループホームのフランチャイズ本部。本部自体への行政処分は未確認のため、処分ではなく本部・加盟法人・ブランドの関係を記録。契約前に運営法人名と徴収額の内訳確認を。&#10;出典：https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%8B%E3%82%B9%E3%83%94%E3%83%9B%E3%83%BC%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B9&#10;記録：https://comadren.github.io/reference/#fraud-20261230-anispi-holdings">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20261211-group-home-suncity">
-   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月11日処分</span>
-   <h3>グループホームサンシティ（栃木県小山市／東都社会福祉株式会社）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261211-group-home-suncity">#fraud-20261211-group-home-suncity</a></p>
-   <dl class="fraud-dl">
-    <dt>運営法人</dt><dd>東都社会福祉株式会社。代表者名は公表資料で未確認。</dd>
-    <dt>事業所</dt><dd>栃木県小山市宮本町3-1-21（共同生活援助・短期入所）</dd>
-    <dt>処分</dt><dd>栃木県が2026年12月11日に指定取消（効力発生2027年4月1日）。</dd>
-    <dt>理由</dt><dd>県は職員5名による利用者2名への身体的虐待13件（1週間）を確認し、うち1件は職員が身体で押さえつけて行動制限し死亡させたと認定。虐待の市町村への通報もなかった。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.pref.tochigi.lg.jp/e05/houdou/houdou/2026_1211_shobun.html">栃木県「指定障害福祉サービス事業者の行政処分について」</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【グループホーム指定取消】栃木県小山市「グループホームサンシティ」（東都社会福祉）&#10;2026年12月11日処分。県は身体的虐待13件を確認、うち1件で利用者が死亡したと認定。通報もなし。&#10;出典：栃木県 https://www.pref.tochigi.lg.jp/e05/houdou/houdou/2026_1211_shobun.html&#10;記録：https://comadren.github.io/reference/#fraud-20261211-group-home-suncity">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20261223-maruki-craft">
-   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月23日通知</span>
-   <h3>マルキ・クラフト（愛知県岡崎市・B型／Maruki Craft）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261223-maruki-craft">#fraud-20261223-maruki-craft</a></p>
-   <dl class="fraud-dl">
-    <dt>運営</dt><dd>Maruki Craft。代表者名は公表資料で未確認。</dd>
-    <dt>事業所</dt><dd>愛知県岡崎市羽根1（就労継続支援B型）</dd>
-    <dt>処分</dt><dd>岡崎市が2026年12月23日に指定取消を通知（2027年2月1日から）。加算金含む2,132万円余の返還請求。</dd>
-    <dt>理由</dt><dd>2021年11月〜2023年7月に、指定を受けた事業所とは別の場所で5人の利用者にサービスを提供し、本来請求できない報酬を得ていたと市が認定。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://biz.chunichi.co.jp/news/article/10/135563/">中日BIZナビ</a>／<a href="https://news.web.nhk/newsweb/na/nd-20261223de96399">NHK</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【B型指定取消】愛知県岡崎市「マルキ・クラフト」&#10;指定事業所とは別の場所でサービスを提供し給付費を不正受給。2026年12月23日に取消通知、加算含む2,132万円余の返還請求。&#10;出典：中日BIZナビ https://biz.chunichi.co.jp/news/article/10/135563/&#10;記録：https://comadren.github.io/reference/#fraud-20261223-maruki-craft">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20261218-happiness-job-center-ichinomiya">
-   <span class="chip c-pink">行政処分・指定取消</span><span class="badge">2026年12月18日処分</span>
-   <h3>ハピネスジョブセンター 一宮（愛知県一宮市・就労移行支援／株式会社ケアマイル）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261218-happiness-job-center-ichinomiya">#fraud-20261218-happiness-job-center-ichinomiya</a></p>
-   <dl class="fraud-dl">
-    <dt>運営法人</dt><dd>株式会社ケアマイル。代表者名は公表資料で未確認。</dd>
-    <dt>事業所</dt><dd>愛知県一宮市森本4-13-8（就労移行支援）</dd>
-    <dt>処分</dt><dd>一宮市が2026年12月18日に指定取消（効力発生2027年1月29日）。</dd>
-    <dt>理由</dt><dd>架空記録・記録改変による不正請求67,592,604円（加算27,037,041円）ほか、人員・運営基準違反、虚偽報告。実際には就職していない利用者を関連会社等に就職した扱いにして利用期間を不正に延長したともされる。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.city.ichinomiya.aichi.jp/shisei/houdouhappyo/1068631/1076838/1077684.html">一宮市 2026年12月18日報道発表</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【就労移行支援 指定取消】愛知県一宮市「ハピネスジョブセンター 一宮」（株式会社ケアマイル）&#10;2026年12月18日処分。架空記録などによる不正請求約6,759万円。&#10;出典：一宮市 https://www.city.ichinomiya.aichi.jp/shisei/houdouhappyo/1068631/1076838/1077684.html&#10;記録：https://comadren.github.io/reference/#fraud-20261218-happiness-job-center-ichinomiya">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="shobun" id="fraud-20261224-mirai">
-   <span class="chip c-pink">行政処分</span><span class="badge">2026年12月24日公表</span>
-   <h3>放課後等デイサービスみらい（愛知県刈谷市）ほか同月処分</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261224-mirai">#fraud-20261224-mirai</a></p>
-   <dl class="fraud-dl">
-    <dt>みらい</dt><dd>愛知県刈谷市東境町昭山53-4「放課後等デイサービスみらい」指定取消（愛知県2026年12月24日公表、不正受給6,369,567円、加算含む8,917,393円）。</dd>
-    <dt>ドリームるんるんこじかの部屋</dt><dd>鹿児島市易居町（運営：Realize）2026年12月24日処分、約833万円返還と報道。</dd>
-    <dt>きらめきヴィレッジ</dt><dd>岡山県倉敷市グループホーム（日本総合マネジメント）指定取消（2027年3月31日付）、不正受給約57万円と報道。</dd>
-    <dt>代表者名</dt><dd>いずれも公表資料で未確認。確認でき次第追記します。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.pref.aichi.jp/press-release/shogai-shobun20261224.html">愛知県 2026年12月24日公表</a>／<a href="https://newsdig.tbs.co.jp/articles/mbc/3185430?page=2">MBC（TBS NEWS DIG）</a>／<a href="https://news.ntv.co.jp/n/rnc/category/society/rn8f1cfb28c1324f9b916731c3b04e45ff">RNC</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【行政処分】愛知県刈谷市「放課後等デイサービスみらい」指定取消（2026年12月24日公表、不正受給約637万円）。同月の鹿児島・倉敷の処分とあわせてリファレンス第20節に記録。&#10;出典：愛知県 https://www.pref.aichi.jp/press-release/shogai-shobun20261224.html&#10;記録：https://comadren.github.io/reference/#fraud-20261224-mirai">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="yogi" id="fraud-20261226-include-honbetsu">
-   <span class="chip c-amber">容疑・未確定</span><span class="badge">2026年12月26日再逮捕</span>
-   <h3>インクルード（北海道本別町・障害者支援施設）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261226-include-honbetsu">#fraud-20261226-include-honbetsu</a></p>
-   <dl class="fraud-dl">
-    <dt>施設</dt><dd>北海道本別町上本別の障害者支援施設「インクルード」</dd>
-    <dt>報道内容</dt><dd>理事長（40）と副理事長（47）が、2026年12月9日に利用者の男性の手足をタオルと粘着テープで縛ったとして不法逮捕容疑で12月26日に再逮捕。2人は容疑を認めていると報道。氏名は報道で公表されていないため、ここには書きません。</dd>
-    <dt>状態</dt><dd>起訴・判決・行政処分は未確定。確定した事実として扱わないでください。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://news.ntv.co.jp/category/society/st7bea13a9ef8c4c058c0a6daed6944da7">STVニュース北海道 2026年12月27日配信</a>／<a href="https://newsdig.tbs.co.jp/articles/hbc/3186859?display=1">HBC</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【再逮捕・容疑】北海道本別町「インクルード」理事長・副理事長&#10;利用者の手足をタオルと粘着テープで縛ったとして不法逮捕容疑で2026年12月26日に再逮捕。容疑段階です。&#10;出典：STV https://news.ntv.co.jp/category/society/st7bea13a9ef8c4c058c0a6daed6944da7&#10;記録：https://comadren.github.io/reference/#fraud-20261226-include-honbetsu">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="hanketsu" id="fraud-20261203-cocopia-works">
-   <span class="chip c-blue">判決</span><span class="badge">2026年12月3日判決</span>
-   <h3>株式会社ココピアワークス（神奈川県鎌倉市・A型）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20261203-cocopia-works">#fraud-20261203-cocopia-works</a></p>
-   <dl class="fraud-dl">
-    <dt>法人</dt><dd>株式会社ココピアワークス（本社・神奈川県鎌倉市）。代表者名は公表資料で未確認。</dd>
-    <dt>判決</dt><dd>横浜地裁が利用契約解除と雇止めを無効とし、未払い賃金約300万円の支払いを命じたと報じられた。労働時間を延ばすよう求めること自体が正当な要求であること、サービス契約が続く間は雇用契約更新への合理的期待があることが骨子。<span class="badge c-amber">判決文原典は未確認</span></dd>
-   </dl>
-   <p class="src">出典：<a href="https://www.ben54.jp/news/4173">弁護士ドットコムニュース</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【判決】株式会社ココピアワークス（鎌倉市・A型）&#10;横浜地裁2026年12月3日、利用契約解除と雇止めを無効とし未払い賃金約300万円の支払いを命令と報道。&#10;出典：弁護士ドットコム https://www.ben54.jp/news/4173&#10;記録：https://comadren.github.io/reference/#fraud-20261203-cocopia-works">投稿文をコピー</button>
-  </article>
-
-  <article class="card fraud-card" data-cat="hanketsu" id="fraud-20210428-neo-unit-emisia">
-   <span class="chip c-blue">判決</span><span class="badge">2021年4月28日判決</span>
-   <h3>株式会社ネオユニット（札幌市・A型事業所エミシア）</h3>
-   <p class="fraud-permalink">個別リンク：<a href="#fraud-20210428-neo-unit-emisia">#fraud-20210428-neo-unit-emisia</a></p>
-   <dl class="fraud-dl">
-    <dt>法人・事業所</dt><dd>株式会社ネオユニットが運営した札幌市東区のA型事業所エミシア（2017年4月30日閉鎖・解雇）。代表者名は公表資料で未確認。</dd>
-    <dt>判決</dt><dd>札幌高裁（2021年4月28日）は、障害特性を踏まえた説明と理解を得る努力など解雇回避努力が不十分として解雇を無効とし、慰謝料各30万円・弁護士費用各3万円を認めたと紹介されている。行政処分があったかは<span class="badge c-amber">未確認</span>。</dd>
-   </dl>
-   <p class="src">出典：<a href="https://fukushi-note.com/blog/hanrei-shuro-a-jigyosho-heisa-kaiko/">判例解説</a>／<a href="https://www.dpi-japan.org/hokkaido/shiryo/soukai/16/gian01.pdf">DPI北海道資料</a></p>
-   <button type="button" class="btn fraud-copy" data-post="【判決】株式会社ネオユニット（札幌市・A型エミシア閉鎖）&#10;札幌高裁2021年4月28日、解雇回避努力が不十分として解雇を無効と判断。&#10;出典：判例解説 https://fukushi-note.com/blog/hanrei-shuro-a-jigyosho-heisa-kaiko/&#10;記録：https://comadren.github.io/reference/#fraud-20210428-neo-unit-emisia">投稿文をコピー</button>
-  </article>
-
- </div>
- <p class="note" id="fraudEmpty" hidden>該当する記録がありません。名前の表記（漢字・カタカナ・旧社名）を変えて検索するか、出典URLつきで<a href="#feedback">第19節</a>から情報提供してください。</p>
- <span class="share-status" id="fraudCopyStatus" aria-live="polite"></span>
-
- 
+ </details>
+ <details class="guide"><summary>資本・人物関係と、利用する前の確認</summary>
  <h3>資本・人物関係マップ</h3>
  <p>処分を受けた事業所だけでは、経歴は追えません。親会社・子会社・フランチャイズ本部と加盟法人・業界団体・代表者の兼任を、公開情報で確認できる範囲でつなぎます。<strong>実線は資本関係（株式保有・子会社）</strong>、<strong>破線は契約・加盟・兼任</strong>です。確認できていない関係は「未確認」です。推測で線は引きません。</p>
 
@@ -2993,13 +3000,38 @@ a{text-decoration-thickness:.09em}
    </ul></article>
  </div>
  <p class="note">2026年12月30日時点の記録です。処分の効力発生日・返還・裁判の経過は変わることがあります。引用するときは、各カードの出典（公的発表・報道）もあわせて示してください。まちがいや追加情報は<a href="#feedback">第19節「意見・修正の提案」</a>へ、出典URLつきでお願いします。</p>
+  </details>
+ <details class="guide"><summary>判断についての注意・使い方</summary>
+
+ <div class="disclaimer"><strong>判断について：</strong>公的発表・公表情報・出典のある報道をもとにした、事業所選びの材料です。事業所・法人が健全かどうか、将来続くかどうか、利用してよいかどうかは保証できません。最終的な判断の責任も負えません。数値には時点と定義があります。処分・財務・評判は変わります。契約の前に、WAM NET公表情報、重要事項説明書、契約書の原本を確かめてください。相談先は第3節にあります。まちがいの指摘は<a href="#feedback">第19節</a>へ、出典URLつきでお願いします。</div>
+
+ <div class="grid">
+  <article class="card"><span class="chip c-pink">掲載の基準</span><h3>うわさは載せません</h3>
+   <ul>
+    <li><strong>行政処分・判決・公的発表</strong>で確認できた事実を中心に載せます。</li>
+    <li>逮捕・容疑の段階は「容疑・未確定」と書き、確定した事実とは分けます。</li>
+    <li>事業者側の反論・見解、その後の経過（破産・事業譲渡・返還など）も併記します。</li>
+    <li>口コミ・匿名の評判・SNSの投稿だけでは載せません。出典URLのある情報提供は<a href="#feedback">第19節</a>へ。</li>
+    <li>代表者名は、処分発表や公式資料で公表されたものだけを書きます。公表されていない場合は「公表資料で未確認」と書きます。</li>
+   </ul></article>
+  <article class="card"><span class="chip c-teal">使い方</span><h3>名前が変わっても追えるように</h3>
+   <ul>
+    <li>下の検索欄に、事業所名・法人名・代表者名・ブランド名・地名のどれを入れても探せます。</li>
+    <li>各カードの「投稿文をコピー」で、出典と個別リンクつきの短い紹介文をコピーできます（毎日の投稿用）。</li>
+    <li>個別リンクは「処分・判決・公表などの日付＋事業所名」です（例：<a href="#fraud-20261222-asitano-nagamachi">#fraud-20261222-asitano-nagamachi</a>）。連番ではないので、途中に記録を足しても、過去の投稿のリンクは変わりません。踏むと、その記録のカードに直接飛びます。</li>
+    <li>気になる事業所は、法人番号・旧社名・関連法人・フランチャイズ本部もあわせて確かめてください（下のチェックリスト）。</li>
+    <li>相談したい場合は、<a href="#help">第3節「相談したいとき」</a>に相談先の情報があります。</li>
+   </ul></article>
+ </div>
+
  </details>
+</details>
 </section>
 
 <section id="who-di" aria-labelledby="who-di-h">
  <h2 id="who-di-h">21. WHO脱施設化ガイド（2026年）</h2>
- <p class="sec-summary" data-easy="WHOは2026年10月9日、精神科病院に長く入院している人が、地域で暮らせるようにするためのガイドを出しました。働くことは、住まいや医療と並んで、地域で暮らすための大事な支えの一つとされています。">WHOが2026年10月9日に公表した、精神科病院の脱施設化（deinstitutionalization、DI）の実践ガイドです。地域生活の支えとして、住まい・医療と並んで「働くこと」が位置づけられています。</p>
- <details class="fold"><summary>くわしく見る</summary>
+ <p class="sec-summary" data-easy="精神科病院から地域で暮らすことへ。働くことも、大事な支えの一つです。">精神科病院から地域生活へ。働くことも支えの一つです（WHO・2026年）。</p>
+ <details class="fold"><summary>WHOガイドを見る</summary>
  <p class="note">この節では、<span class="chip c-purple">事実</span>＝ガイド本文・WHO公式発表に書かれたこと、<span class="chip c-teal">解釈</span>＝このページの読み方、<span class="chip c-amber">未確認</span>＝確かめられていないこと、を分けて書きます。数値は原文で確認できた範囲だけです。</p>
 
  <article class="card" style="border-top:3px solid var(--purple)">
@@ -3141,6 +3173,29 @@ document.querySelectorAll('[data-easy]').forEach(function(el){el.dataset.normal=
 document.getElementById('easyBtn').addEventListener('click',function(){
  easyOn=!easyOn;this.setAttribute('aria-pressed',String(easyOn));
  document.querySelectorAll('[data-easy]').forEach(function(el){el.textContent=easyOn?el.dataset.easy:el.dataset.normal});
+});
+
+
+/* in-section nav: jump chips from headings, so an opened section is not a wall */
+document.querySelectorAll('section > details.fold').forEach(function(fold){
+ var heads=[].slice.call(fold.querySelectorAll('h3')).filter(function(h){
+  return !h.closest('.card,.db-card,.detail-box,details.guide') && h.textContent.trim();
+ }).slice(0,14);
+ if(heads.length>=3){
+  var nav=document.createElement('nav');nav.className='subnav';
+  nav.setAttribute('aria-label','この節の中の見出し');
+  var lbl=document.createElement('span');lbl.className='subnav-lbl';lbl.textContent='この節の中';
+  nav.appendChild(lbl);
+  heads.forEach(function(h){
+   var b=document.createElement('button');b.type='button';
+   b.textContent=h.textContent.trim().replace(/\s+/g,' ');
+   b.addEventListener('click',function(){h.scrollIntoView({behavior:'smooth',block:'start'})});
+   nav.appendChild(b);
+  });
+  fold.insertBefore(nav, fold.children[1]||null);
+ }
+ var back=document.createElement('a');back.className='back-index';back.href='#index';
+ back.textContent='↑ 目次へ戻る';fold.appendChild(back);
 });
 
 /* folds: anchor links open the folded part */
