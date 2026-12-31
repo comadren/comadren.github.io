@@ -628,5 +628,30 @@
   window.addEventListener('beforeunload', function () { window.speechSynthesis.cancel(); });
 })();
 </script>
+<script>
+// 活動（遊ぶ・働く…）の並びを、開くたびにランダムに変える
+(function () {
+  var list = document.querySelector('.activities');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.children);
+  for (var i = items.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+  }
+  items.forEach(function (li, idx) {
+    list.appendChild(li);
+    var num = li.querySelector('.num');
+    if (num) num.textContent = ('0' + (idx + 1)).slice(-2);
+  });
+  var lead = document.querySelector('.hero-lead');
+  if (lead) {
+    var verbs = items.map(function (li) { var h = li.querySelector('h3'); return h ? h.textContent.trim() : ''; }).filter(Boolean);
+    var hira = items.map(function (li) { var h = li.querySelector('h3'); return h ? (h.getAttribute('data-hiragana') || h.textContent.trim()) : ''; }).filter(Boolean);
+    lead.innerHTML = verbs.join('、') + '。<br>集まって、やっています。';
+    lead.setAttribute('data-hiragana', hira.join('、') + '。あつまって、やっています。');
+    lead.setAttribute('data-easy', hira.join('、') + '。あつまって、やっています。');
+  }
+})();
+</script>
 </body>
 </html>
