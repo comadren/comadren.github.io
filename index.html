@@ -327,6 +327,8 @@
     nav a { padding-inline: 10px; }
   }
 
+ruby.furi rt{font-size:.55em;font-weight:400;letter-spacing:0}
+html.easy-on ruby:not(.furi) rt{display:ruby-text!important;font-size:.4em}
   @media print {
     nav, .skip-link, .a11y-bar { display: none; }
     body { font-size: 12pt; }
@@ -357,7 +359,7 @@
     <div class="a11y-group" role="group" aria-label="ひょうじの きりかえ">
       <span class="a11y-label" id="a11y-view-label">表示</span>
       <button type="button" class="a11y-btn" data-view="normal" aria-pressed="true">通常</button>
-      <button type="button" class="a11y-btn" data-view="hiragana" aria-pressed="false">ひらがな</button>
+      <button type="button" class="a11y-btn" data-view="easy" aria-pressed="false">やさしい日本語</button>
     </div>
     <div class="a11y-group" role="group" aria-label="おんせい よみあげ">
       <span class="a11y-label">音声</span>
@@ -521,14 +523,41 @@
   });
   setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
-  var items = Array.prototype.slice.call(document.querySelectorAll('[data-hiragana]'));
-  items.forEach(function (el) { el.dataset.normal = el.innerHTML; });
+
+/* furigana: やさしい日本語で漢字にふりがな */
+var FURI={"日本語":"にほんご","名前":"なまえ","入っ":"いっっ","組合":"くみあい","映画":"えいが","困っ":"こまっ","音楽":"おんがく","内":"ない","使え":"つかえ","場合":"ばあい","白":"しろ","基調":"きちょう","必要":"ひつよう","聞く":"きく","読み上げ":"よみあげ","身体":"からだ","作り":"つくり","行き":"いき","通常":"つうじょう","学ぶ":"まなぶ","一緒に":"いっしょに","考え":"かんがえ","道具":"どうぐ","楽しみ":"たのしみ","小窓":"こまど","連":"れん","長い":"ながい","語":"ご","先に":"さきに","置換":"ちかん","場所":"ばしょ","言う":"いう","制度":"せいど","映像":"えいぞう","三つ":"みっつ","同じ":"おなじ","順に":"じゅんに","合わ":"あわ","決め":"きめ","集る":"あつまる","番号":"ばんごう","言葉":"ことば","思った":"おもった","寄る":"よる","互いに":"たがいに","等":"など","働く":"はたらく","小さ":"ちいさ","窓":"まど","一緒":"いっしょ","前":"まえ","使う":"つかう","保存":"ほぞん","切り替え":"きりかえ","有効":"ゆうこう","音声":"おんせい","遊ぶ":"あそぶ","表現":"ひょうげん","見出し":"みだし","下の":"したの","装飾":"そうしょく","仕事":"しごと","頼っ":"たよっ","話":"はなし","聞き":"きき","漢字":"かんじ","読み":"よみ","間違い":"まちがい","起き":"おき","活動":"かつどう","作る":"つくる","仮名":"かな","指定":"してい","寄れ":"よれ","画面":"がめん","並び":"ならび","頼る":"たよる","開く":"ひらく","変え":"かえ","本文":"ほんぶん","移動":"いどう","固定":"こてい","集ま":"あつま","止める":"やめる","表示":"ひょうじ","小窓連":"こまどれん","障がい者":"しょうがいしゃ","障がい":"しょうがい","雇止め":"やといどめ","厚労省":"こうろうしょう","就労継続支援":"しゅうろうけいぞくしえん","読み上げる":"よみあげる","困った":"こまった","行きます":"いきます","思ったら":"おもったら","決めません":"きめません","集まって":"あつまって","楽しみます":"たのしみます","考えます":"かんがえます","必要な":"ひつような","寄れます":"よれます","作ります":"つくります","入って":"はいって"};
+var FURI_BY={};
+Object.keys(FURI).forEach(function(w){var c=w.charAt(0);(FURI_BY[c]=FURI_BY[c]||[]).push(w)});
+Object.keys(FURI_BY).forEach(function(c){FURI_BY[c].sort(function(a,b){return b.length-a.length})});
+function furiNode(node){
+ var text=node.nodeValue;if(!/[\u4e00-\u9fff\u3005]/.test(text))return;
+ var frag=document.createDocumentFragment(),buf='',i=0,changed=false;
+ function flush(){if(buf){frag.appendChild(document.createTextNode(buf));buf=''}}
+ while(i<text.length){
+  var cands=FURI_BY[text.charAt(i)],hit=null;
+  if(cands){for(var j=0;j<cands.length;j++){if(text.substr(i,cands[j].length)===cands[j]){hit=cands[j];break}}}
+  if(hit){flush();var r=document.createElement('ruby');r.className='furi';r.appendChild(document.createTextNode(hit));var rt=document.createElement('rt');rt.textContent=FURI[hit];r.appendChild(rt);frag.appendChild(r);i+=hit.length;changed=true}
+  else{buf+=text.charAt(i);i++}
+ }
+ if(changed){flush();node.parentNode.replaceChild(frag,node)}
+}
+function furiApply(root){
+ var walker=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+  if(p.closest('script,style,textarea,input,select,option,rt,ruby,svg'))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(furiNode);
+}
+function furiRemove(){
+ document.querySelectorAll('ruby.furi').forEach(function(r){r.replaceWith(document.createTextNode(r.childNodes[0].textContent))});
+}
+
   var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   function setView(view) {
-    items.forEach(function (el) {
-      if (view === 'hiragana') el.innerHTML = el.dataset.hiragana;
-      else el.innerHTML = el.dataset.normal;
-    });
+    furiRemove();
+    document.documentElement.classList.toggle('easy-on', view === 'easy');
+    if (view === 'easy') furiApply(document.body);
     viewBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
     });
